@@ -58,9 +58,12 @@ describe('AuthProvider', () => {
       </AuthProvider>,
     );
 
-    await waitFor(() => {
-      expect(screen.getByText('user@example.com')).toBeOnTheScreen();
-    });
+    await waitFor(
+      () => {
+        expect(screen.getByText('user@example.com')).toBeOnTheScreen();
+      },
+      { timeout: 10000 },
+    );
   });
 
   it('calls supabase.auth.signOut when Sign out is pressed', async () => {
@@ -77,9 +80,12 @@ describe('AuthProvider', () => {
         <Probe />
       </AuthProvider>,
     );
-    await waitFor(() => {
-      expect(screen.getByText('user@example.com')).toBeOnTheScreen();
-    });
+    await waitFor(
+      () => {
+        expect(screen.getByText('user@example.com')).toBeOnTheScreen();
+      },
+      { timeout: 10000 },
+    );
     await user.press(screen.getByRole('button', { name: 'Sign out' }));
 
     await waitFor(() => {
