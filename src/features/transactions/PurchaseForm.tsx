@@ -13,8 +13,8 @@ import {
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useCategories } from '@/features/categories/useCategories';
 import { useCreatePurchase, useUpdatePurchase } from '@/features/transactions/useTransactions';
-import { formatCentsCad } from '@/lib/money';
 import { todayLocalIsoDate } from '@/lib/date';
+import { formatCentsCad } from '@/lib/money';
 import type { Category, Transaction } from '@/types';
 
 type PurchaseFormProps = {
@@ -90,7 +90,6 @@ export function PurchaseForm({ mode, initial }: PurchaseFormProps) {
           merchantRaw: merchant,
           categoryId: resolvedCategoryId,
           note,
-          // Unique per save so identical purchases on the same day still insert.
           occurrenceIndex: uniqueOccurrenceIndex(),
         });
       } else if (initial) {
@@ -116,6 +115,7 @@ export function PurchaseForm({ mode, initial }: PurchaseFormProps) {
     return (
       <View style={styles.centered}>
         <ActivityIndicator color="#208AEF" />
+        <Text style={styles.loadingText}>Loading categories…</Text>
       </View>
     );
   }
@@ -123,7 +123,9 @@ export function PurchaseForm({ mode, initial }: PurchaseFormProps) {
   if (categoriesQuery.isError) {
     return (
       <View style={styles.centered}>
-        <Text style={styles.error}>Could not load categories.</Text>
+        <Text style={styles.error}>
+          Could not load categories. Pull to refresh or sign out and back in.
+        </Text>
       </View>
     );
   }
@@ -131,20 +133,6 @@ export function PurchaseForm({ mode, initial }: PurchaseFormProps) {
   return (
     <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
       <Text style={styles.amount}>{formatCentsCad(amountCents)}</Text>
-
-      <View style={styles.keypad}>
-        {['1', '2', '3', '4', '5', '6', '7', '8', '9', '00', '0', '⌫'].map((key) => (
-          <Pressable
-            key={key}
-            accessibilityRole="button"
-            accessibilityLabel={key === '⌫' ? 'Backspace' : `Digit ${key}`}
-            onPress={() => (key === '⌫' ? onBackspace() : onDigit(key === '00' ? '00' : key))}
-            style={styles.key}
-          >
-            <Text style={styles.keyText}>{key}</Text>
-          </Pressable>
-        ))}
-      </View>
 
       <Text style={styles.label}>Merchant</Text>
       <TextInput
@@ -157,14 +145,41 @@ export function PurchaseForm({ mode, initial }: PurchaseFormProps) {
       />
 
       <Text style={styles.label}>Category</Text>
-      <View style={styles.categoryRow}>
-        {categories.map((category) => (
-          <CategoryChip
-            key={category.id}
-            category={category}
-            selected={selectedCategory?.id === category.id}
-            onPress={() => setCategoryId(category.id)}
-          />
+      {selectedCategory ? (
+        <Text style={styles.selectedHint}>Selected: {selectedCategory.name}</Text>
+      ) : (
+        <Text style={styles.selectedHint}>Tap a category below</Text>
+      )}
+
+      {categories.length === 0 ? (
+        <Text accessibilityRole="alert" style={styles.error}>
+          No categories yet. Sign out, create a new account, or ask for a category backfill.
+        </Text>
+      ) : (
+        <View style={styles.categoryList} testID="category-list">
+          {categories.map((category) => (
+            <CategoryRow
+              key={category.id}
+              category={category}
+              selected={selectedCategory?.id === category.id}
+              onPress={() => setCategoryId(category.id)}
+            />
+          ))}
+        </View>
+      )}
+
+      <Text style={styles.label}>Amount</Text>
+      <View style={styles.keypad}>
+        {['1', '2', '3', '4', '5', '6', '7', '8', '9', '00', '0', '⌫'].map((key) => (
+          <Pressable
+            key={key}
+            accessibilityRole="button"
+            accessibilityLabel={key === '⌫' ? 'Backspace' : `Digit ${key}`}
+            onPress={() => (key === '⌫' ? onBackspace() : onDigit(key === '00' ? '00' : key))}
+            style={styles.key}
+          >
+            <Text style={styles.keyText}>{key}</Text>
+          </Pressable>
         ))}
       </View>
 
@@ -218,7 +233,7 @@ function uniqueOccurrenceIndex(): number {
   return Date.now();
 }
 
-function CategoryChip({
+function CategoryRow({
   category,
   selected,
   onPress,
@@ -231,16 +246,16 @@ function CategoryChip({
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ selected }}
+      accessibilityLabel={`Category ${category.name}`}
       onPress={onPress}
-      style={[
-        styles.chip,
-        { borderColor: category.color },
-        selected ? { backgroundColor: category.color } : null,
-      ]}
+      style={[styles.categoryRow, selected ? styles.categoryRowSelected : null]}
+      testID={`category-${category.name}`}
     >
-      <Text style={[styles.chipText, selected ? styles.chipTextSelected : null]}>
+      <View style={[styles.swatch, { backgroundColor: category.color }]} />
+      <Text style={[styles.categoryName, selected ? styles.categoryNameSelected : null]}>
         {category.name}
       </Text>
+      {selected ? <Text style={styles.checkmark}>✓</Text> : null}
     </Pressable>
   );
 }
@@ -256,6 +271,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     padding: 24,
+    gap: 12,
+  },
+  loadingText: {
+    color: '#666666',
+    fontSize: 15,
   },
   amount: {
     fontSize: 40,
@@ -288,6 +308,12 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
     color: '#111111',
+    marginTop: 4,
+  },
+  selectedHint: {
+    fontSize: 14,
+    color: '#666666',
+    marginBottom: 4,
   },
   input: {
     borderWidth: 1,
@@ -299,24 +325,42 @@ const styles = StyleSheet.create({
     color: '#111111',
     minHeight: 48,
   },
-  categoryRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+  categoryList: {
     gap: 8,
   },
-  chip: {
-    borderWidth: 1.5,
-    borderRadius: 999,
+  categoryRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    minHeight: 48,
+    borderWidth: 1,
+    borderColor: '#cccccc',
+    borderRadius: 10,
     paddingHorizontal: 12,
-    paddingVertical: 8,
+    backgroundColor: '#ffffff',
   },
-  chipText: {
-    fontSize: 14,
+  categoryRowSelected: {
+    borderColor: '#208AEF',
+    backgroundColor: '#eef6ff',
+  },
+  swatch: {
+    width: 16,
+    height: 16,
+    borderRadius: 8,
+  },
+  categoryName: {
+    flex: 1,
+    fontSize: 16,
     color: '#111111',
-    fontWeight: '600',
+    fontWeight: '500',
   },
-  chipTextSelected: {
-    color: '#ffffff',
+  categoryNameSelected: {
+    fontWeight: '700',
+  },
+  checkmark: {
+    fontSize: 18,
+    color: '#208AEF',
+    fontWeight: '700',
   },
   error: {
     color: '#9b1c1c',
