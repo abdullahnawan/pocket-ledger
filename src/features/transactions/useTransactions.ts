@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
+import { useAuth } from '@/features/auth/AuthProvider';
 import {
   deleteTransaction,
   fetchTransaction,
@@ -13,17 +14,24 @@ import type { TransactionUpdate } from '@/types';
 export const transactionsQueryKey = ['transactions'] as const;
 
 export function useTransactions() {
+  const { session, isLoading: authLoading } = useAuth();
+  const userId = session?.user.id;
+
   return useQuery({
-    queryKey: transactionsQueryKey,
+    queryKey: [...transactionsQueryKey, userId],
     queryFn: fetchTransactions,
+    enabled: !authLoading && Boolean(userId),
   });
 }
 
 export function useTransaction(id: string | undefined) {
+  const { session, isLoading: authLoading } = useAuth();
+  const userId = session?.user.id;
+
   return useQuery({
-    queryKey: [...transactionsQueryKey, id],
+    queryKey: [...transactionsQueryKey, userId, id],
     queryFn: () => fetchTransaction(id!),
-    enabled: Boolean(id),
+    enabled: !authLoading && Boolean(userId) && Boolean(id),
   });
 }
 
