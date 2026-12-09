@@ -1,0 +1,4 @@
+Txn Date,Merchant,Spend
+2026-12-09,Corner Store,12.34
+2026-12-09,,
+bad-date,Broken,1.00

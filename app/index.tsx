@@ -3,6 +3,8 @@ import { useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useAuth } from '@/features/auth/AuthProvider';
+import { BudgetProgressList } from '@/features/budgets/BudgetProgressList';
+import { buildBudgetProgress } from '@/features/budgets/budgetProgress';
 import { MonthSpendDonut } from '@/features/budgets/MonthSpendDonut';
 import {
   addMonths,
@@ -10,6 +12,7 @@ import {
   monthKeyFromDate,
   summarizeMonthSpendByCategory,
 } from '@/features/budgets/monthSpend';
+import { useBudgets } from '@/features/budgets/useBudgets';
 import { useCategories } from '@/features/categories/useCategories';
 import { groupTransactionsByDay } from '@/features/transactions/groupByDay';
 import { useTransactions } from '@/features/transactions/useTransactions';
@@ -21,6 +24,7 @@ export default function Index() {
   const transactionsQuery = useTransactions();
   const categoriesQuery = useCategories();
   const [monthKey, setMonthKey] = useState(() => monthKeyFromDate(new Date()));
+  const budgetsQuery = useBudgets(monthKey);
 
   const summary = useMemo(
     () =>
@@ -30,6 +34,16 @@ export default function Index() {
         monthKey,
       ),
     [transactionsQuery.data, categoriesQuery.data, monthKey],
+  );
+
+  const budgetRows = useMemo(
+    () =>
+      buildBudgetProgress({
+        categories: categoriesQuery.data ?? [],
+        budgets: budgetsQuery.data ?? [],
+        spendSlices: summary.slices,
+      }),
+    [categoriesQuery.data, budgetsQuery.data, summary.slices],
   );
 
   const categoryName = useMemo(
@@ -111,6 +125,27 @@ export default function Index() {
             ) : (
               <MonthSpendDonut summary={summary} />
             )}
+
+            <Text style={styles.sectionLabel}>Budgets</Text>
+            <BudgetProgressList rows={budgetRows} />
+
+            <View style={styles.navRow}>
+              <Link href={`/budgets?month=${monthKey}` as Href} asChild>
+                <Pressable accessibilityRole="button" style={styles.secondaryButton}>
+                  <Text style={styles.secondaryButtonText}>Budgets</Text>
+                </Pressable>
+              </Link>
+              <Link href={'/categories' as Href} asChild>
+                <Pressable accessibilityRole="button" style={styles.secondaryButton}>
+                  <Text style={styles.secondaryButtonText}>Categories</Text>
+                </Pressable>
+              </Link>
+              <Link href={'/import' as Href} asChild>
+                <Pressable accessibilityRole="button" style={styles.secondaryButton}>
+                  <Text style={styles.secondaryButtonText}>Import</Text>
+                </Pressable>
+              </Link>
+            </View>
 
             <Link href={'/add' as Href} asChild>
               <Pressable accessibilityRole="button" style={styles.addButton}>
@@ -246,6 +281,24 @@ const styles = StyleSheet.create({
   addButtonText: {
     color: '#ffffff',
     fontSize: 16,
+    fontWeight: '600',
+  },
+  navRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  secondaryButton: {
+    backgroundColor: '#f3f4f6',
+    borderRadius: 10,
+    minHeight: 40,
+    paddingHorizontal: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  secondaryButtonText: {
+    color: '#111111',
+    fontSize: 14,
     fontWeight: '600',
   },
   sectionLabel: {

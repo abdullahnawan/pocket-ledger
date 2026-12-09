@@ -1,0 +1,4 @@
+Account Type,Account Number,Transaction Date,Cheque Number,Description 1,Description 2,CAD$,USD$
+Chequing,123,12/01/2026,,TIM HORTONS,TORONTO,-4.50,
+Chequing,123,12/01/2026,,UBER EATS,TORONTO,-28.99,
+Chequing,123,12/02/2026,,PAYROLL DEPOSIT,ACME,1500.00,
