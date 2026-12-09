@@ -300,7 +300,7 @@ const styles = StyleSheet.create({
     color: '#111111',
   },
   chartLoading: {
-    minHeight: 180,
+    minHeight: 240,
     alignItems: 'center',
     justifyContent: 'center',
   },

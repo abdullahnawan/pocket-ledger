@@ -43,8 +43,8 @@ export function MonthSpendDonut({ summary, budgets = [] }: Props) {
         <PieChart
           data={pieData}
           donut
-          radius={100}
-          innerRadius={66}
+          radius={115}
+          innerRadius={76}
           strokeWidth={2}
           strokeColor="#ffffff"
           centerLabelComponent={() => (
@@ -126,24 +126,24 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   centerAmount: {
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: '700',
     color: '#111111',
   },
   centerHint: {
-    fontSize: 12,
+    fontSize: 13,
     color: '#666666',
-    marginTop: 1,
+    marginTop: 2,
   },
   emptyChart: {
     alignItems: 'center',
     paddingVertical: 4,
   },
   emptyRing: {
-    width: 200,
-    height: 200,
-    borderRadius: 100,
-    borderWidth: 24,
+    width: 230,
+    height: 230,
+    borderRadius: 115,
+    borderWidth: 28,
     borderColor: '#e5e7eb',
     alignItems: 'center',
     justifyContent: 'center',
