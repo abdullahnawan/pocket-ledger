@@ -15,6 +15,7 @@ import { useBudgets, useUpsertBudget } from '@/features/budgets/useBudgets';
 import { monthKeyFromDate } from '@/features/budgets/monthSpend';
 import { useCategories } from '@/features/categories/useCategories';
 import { formatCentsCad, parseCadToCents } from '@/lib/money';
+import { fonts } from '@/theme/typography';
 
 export default function BudgetsScreen() {
   const { session, isLoading } = useAuth();
@@ -141,9 +142,14 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#ffffff', paddingTop: 16 },
   centered: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   topBar: { paddingHorizontal: 24, gap: 4, marginBottom: 12 },
-  back: { color: '#208AEF', fontSize: 16, fontWeight: '600' },
-  title: { fontSize: 24, fontWeight: '600', color: '#111111' },
-  subtitle: { fontSize: 14, color: '#666666' },
+  back: { fontFamily: fonts.bodySemi, color: '#208AEF', fontSize: 16 },
+  title: {
+    fontFamily: fonts.displaySemi,
+    fontSize: 26,
+    letterSpacing: -0.4,
+    color: '#111111',
+  },
+  subtitle: { fontFamily: fonts.body, fontSize: 14, color: '#666666' },
   list: { paddingHorizontal: 24, paddingBottom: 32, gap: 12 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   dot: { width: 12, height: 12, borderRadius: 6 },

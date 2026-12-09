@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PurchaseForm } from '@/features/transactions/PurchaseForm';
+import { fonts } from '@/theme/typography';
 
 export default function AddPurchaseScreen() {
   return (
@@ -32,13 +33,14 @@ const styles = StyleSheet.create({
     minHeight: 40,
   },
   back: {
+    fontFamily: fonts.bodySemi,
     color: '#208AEF',
     fontSize: 15,
-    fontWeight: '600',
   },
   title: {
-    fontSize: 17,
-    fontWeight: '600',
+    fontFamily: fonts.displaySemi,
+    fontSize: 18,
+    letterSpacing: -0.2,
     color: '#111111',
   },
 });

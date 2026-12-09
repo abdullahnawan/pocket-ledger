@@ -3,6 +3,7 @@ import { PieChart } from 'react-native-gifted-charts';
 
 import type { MonthSpendSummary } from '@/features/budgets/monthSpend';
 import { formatCentsCad } from '@/lib/money';
+import { fonts } from '@/theme/typography';
 import type { Budget } from '@/types';
 
 type Props = {
@@ -126,12 +127,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   centerAmount: {
+    fontFamily: fonts.display,
     fontSize: 20,
-    fontWeight: '700',
+    letterSpacing: -0.4,
     color: '#111111',
   },
   centerHint: {
-    fontSize: 13,
+    fontFamily: fonts.body,
+    fontSize: 12,
     color: '#666666',
     marginTop: 2,
   },
@@ -149,11 +152,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   emptyCenterLabel: {
+    fontFamily: fonts.display,
     fontSize: 18,
-    fontWeight: '700',
     color: '#111111',
   },
   emptyCenterHint: {
+    fontFamily: fonts.body,
     fontSize: 12,
     color: '#666666',
     marginTop: 2,
@@ -183,13 +187,13 @@ const styles = StyleSheet.create({
   },
   legendName: {
     flex: 1,
+    fontFamily: fonts.bodyMedium,
     fontSize: 13,
     color: '#111111',
-    fontWeight: '500',
   },
   legendAmount: {
+    fontFamily: fonts.bodySemi,
     fontSize: 12,
-    fontWeight: '600',
     color: '#444444',
   },
   over: {

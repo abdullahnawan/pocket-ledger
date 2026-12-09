@@ -11,6 +11,7 @@ import { BANK_PRESETS } from '@/features/import/presets';
 import type { BankId, ColumnMapper, ParseCsvResult } from '@/features/import/types';
 import { useConfirmImport } from '@/features/import/useImports';
 import { formatCentsCad } from '@/lib/money';
+import { fonts } from '@/theme/typography';
 
 export default function ImportScreen() {
   const { session, isLoading } = useAuth();
@@ -241,9 +242,14 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#ffffff', paddingTop: 16, paddingHorizontal: 24 },
   centered: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   topBar: { gap: 8, marginBottom: 12 },
-  back: { color: '#208AEF', fontSize: 16, fontWeight: '600' },
-  historyLink: { color: '#208AEF', fontSize: 15, fontWeight: '600' },
-  title: { fontSize: 24, fontWeight: '600', color: '#111111' },
+  back: { fontFamily: fonts.bodySemi, color: '#208AEF', fontSize: 16 },
+  historyLink: { fontFamily: fonts.bodySemi, color: '#208AEF', fontSize: 15 },
+  title: {
+    fontFamily: fonts.displaySemi,
+    fontSize: 26,
+    letterSpacing: -0.4,
+    color: '#111111',
+  },
   label: { fontSize: 14, fontWeight: '600', color: '#333333', marginBottom: 8 },
   bankRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
   bankChip: {

@@ -19,6 +19,7 @@ import {
   useCreateCategory,
   useUpdateCategory,
 } from '@/features/categories/useCategories';
+import { fonts } from '@/theme/typography';
 import type { Category } from '@/types';
 
 export default function CategoriesScreen() {
@@ -175,16 +176,22 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#ffffff', paddingTop: 16 },
   centered: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   topBar: { paddingHorizontal: 24, gap: 8, marginBottom: 12 },
-  back: { color: '#208AEF', fontSize: 16, fontWeight: '600' },
-  title: { fontSize: 24, fontWeight: '600', color: '#111111' },
+  back: { fontFamily: fonts.bodySemi, color: '#208AEF', fontSize: 16 },
+  title: {
+    fontFamily: fonts.displaySemi,
+    fontSize: 26,
+    letterSpacing: -0.4,
+    color: '#111111',
+  },
   form: { paddingHorizontal: 24, gap: 8, marginBottom: 8 },
-  label: { fontSize: 14, fontWeight: '600', color: '#333333', marginTop: 4 },
+  label: { fontFamily: fonts.bodySemi, fontSize: 14, color: '#333333', marginTop: 4 },
   input: {
     borderWidth: 1,
     borderColor: '#dddddd',
     borderRadius: 10,
     paddingHorizontal: 12,
     minHeight: 44,
+    fontFamily: fonts.body,
     fontSize: 16,
   },
   swatches: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
@@ -199,7 +206,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  primaryBtnText: { color: '#ffffff', fontWeight: '600', fontSize: 15 },
+  primaryBtnText: { fontFamily: fonts.bodySemi, color: '#ffffff', fontSize: 15 },
   secondaryBtn: {
     paddingHorizontal: 16,
     borderRadius: 10,
@@ -208,7 +215,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: '#f3f4f6',
   },
-  secondaryBtnText: { color: '#111111', fontWeight: '600' },
+  secondaryBtnText: { fontFamily: fonts.bodySemi, color: '#111111' },
   list: { paddingHorizontal: 24, paddingBottom: 32, gap: 4 },
   row: {
     flexDirection: 'row',
@@ -219,8 +226,8 @@ const styles = StyleSheet.create({
     borderBottomColor: '#dddddd',
   },
   dot: { width: 12, height: 12, borderRadius: 6 },
-  rowName: { flex: 1, fontSize: 16, color: '#111111', fontWeight: '500' },
-  link: { color: '#208AEF', fontWeight: '600' },
-  danger: { color: '#9b1c1c', fontWeight: '600' },
-  error: { color: '#9b1c1c' },
+  rowName: { flex: 1, fontFamily: fonts.bodyMedium, fontSize: 16, color: '#111111' },
+  link: { fontFamily: fonts.bodySemi, color: '#208AEF' },
+  danger: { fontFamily: fonts.bodySemi, color: '#9b1c1c' },
+  error: { fontFamily: fonts.bodyMedium, color: '#9b1c1c' },
 });

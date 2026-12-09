@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
+    "@expo-google-fonts/manrope": "^0.4.3",
+    "@expo-google-fonts/syne": "^0.4.2",
     "@expo/ui": "~58.0.23",
     "@supabase/supabase-js": "^2.119.2",
     "@tanstack/react-query": "^5.108.7",

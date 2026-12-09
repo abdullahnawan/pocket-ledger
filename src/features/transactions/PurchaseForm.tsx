@@ -7,6 +7,7 @@ import { useCategories } from '@/features/categories/useCategories';
 import { useCreatePurchase, useUpdatePurchase } from '@/features/transactions/useTransactions';
 import { todayLocalIsoDate } from '@/lib/date';
 import { formatCentsCad } from '@/lib/money';
+import { fonts } from '@/theme/typography';
 import type { Category, Transaction } from '@/types';
 
 type PurchaseFormProps = {
@@ -258,12 +259,14 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   loadingText: {
+    fontFamily: fonts.body,
     color: '#666666',
     fontSize: 15,
   },
   amount: {
-    fontSize: 32,
-    fontWeight: '700',
+    fontFamily: fonts.display,
+    fontSize: 36,
+    letterSpacing: -0.8,
     textAlign: 'center',
     color: '#111111',
   },
@@ -282,8 +285,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   keyText: {
+    fontFamily: fonts.displaySemi,
     fontSize: 20,
-    fontWeight: '600',
     color: '#111111',
   },
   input: {
@@ -292,6 +295,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 10,
     paddingVertical: 8,
+    fontFamily: fonts.body,
     fontSize: 15,
     color: '#111111',
     minHeight: 40,
@@ -329,15 +333,16 @@ const styles = StyleSheet.create({
     borderRadius: 5,
   },
   chipText: {
+    fontFamily: fonts.bodyMedium,
     fontSize: 13,
     color: '#111111',
-    fontWeight: '500',
   },
   chipTextSelected: {
-    fontWeight: '700',
+    fontFamily: fonts.bodyBold,
     color: '#0b5cab',
   },
   error: {
+    fontFamily: fonts.bodyMedium,
     color: '#9b1c1c',
     fontSize: 13,
   },
@@ -353,8 +358,8 @@ const styles = StyleSheet.create({
     opacity: 0.7,
   },
   saveText: {
+    fontFamily: fonts.bodySemi,
     color: '#ffffff',
     fontSize: 16,
-    fontWeight: '600',
   },
 });

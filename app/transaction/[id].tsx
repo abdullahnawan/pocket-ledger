@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PurchaseForm } from '@/features/transactions/PurchaseForm';
 import { useDeletePurchase, useTransaction } from '@/features/transactions/useTransactions';
+import { fonts } from '@/theme/typography';
 
 export default function EditTransactionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -80,13 +81,14 @@ const styles = StyleSheet.create({
     minHeight: 40,
   },
   back: {
+    fontFamily: fonts.bodySemi,
     color: '#208AEF',
     fontSize: 15,
-    fontWeight: '600',
   },
   title: {
-    fontSize: 17,
-    fontWeight: '600',
+    fontFamily: fonts.displaySemi,
+    fontSize: 18,
+    letterSpacing: -0.2,
     color: '#111111',
   },
   centered: {

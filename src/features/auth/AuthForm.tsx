@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { validateAuthForm, type AuthMode } from '@/features/auth/validateAuthForm';
 import { supabase } from '@/lib/supabase';
+import { fonts } from '@/theme/typography';
 
 type AuthFormProps = {
   mode: AuthMode;
@@ -145,18 +146,20 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   title: {
-    fontSize: 28,
-    fontWeight: '600',
+    fontFamily: fonts.display,
+    fontSize: 34,
+    letterSpacing: -0.5,
     color: '#111111',
   },
   subtitle: {
+    fontFamily: fonts.body,
     fontSize: 16,
     color: '#666666',
     marginBottom: 16,
   },
   label: {
+    fontFamily: fonts.bodySemi,
     fontSize: 14,
-    fontWeight: '600',
     color: '#111111',
   },
   input: {
@@ -165,15 +168,18 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 12,
+    fontFamily: fonts.body,
     fontSize: 16,
     color: '#111111',
     minHeight: 48,
   },
   error: {
+    fontFamily: fonts.bodyMedium,
     color: '#9b1c1c',
     fontSize: 14,
   },
   info: {
+    fontFamily: fonts.body,
     color: '#111111',
     fontSize: 14,
   },
@@ -189,12 +195,13 @@ const styles = StyleSheet.create({
     opacity: 0.7,
   },
   buttonText: {
+    fontFamily: fonts.bodySemi,
     color: '#ffffff',
     fontSize: 16,
-    fontWeight: '600',
   },
   link: {
     marginTop: 8,
+    fontFamily: fonts.bodyMedium,
     color: '#208AEF',
     fontSize: 15,
     textAlign: 'center',

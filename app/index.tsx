@@ -16,6 +16,7 @@ import { groupTransactionsByDay } from '@/features/transactions/groupByDay';
 import { useTransactions } from '@/features/transactions/useTransactions';
 import { formatDisplayDate } from '@/lib/date';
 import { formatCentsCad } from '@/lib/money';
+import { fonts } from '@/theme/typography';
 
 export default function Index() {
   const { session, isLoading, signOut } = useAuth();
@@ -234,8 +235,9 @@ const styles = StyleSheet.create({
     minHeight: 32,
   },
   title: {
-    fontSize: 17,
-    fontWeight: '600',
+    fontFamily: fonts.displaySemi,
+    fontSize: 20,
+    letterSpacing: -0.3,
     color: '#111111',
   },
   headerActions: {
@@ -248,9 +250,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
   },
   menuButtonText: {
+    fontFamily: fonts.bodySemi,
     color: '#208AEF',
     fontSize: 14,
-    fontWeight: '600',
   },
   menu: {
     backgroundColor: '#f8fafc',
@@ -267,8 +269,8 @@ const styles = StyleSheet.create({
     borderBottomColor: '#e2e8f0',
   },
   menuItemText: {
+    fontFamily: fonts.bodyMedium,
     fontSize: 15,
-    fontWeight: '500',
     color: '#111111',
   },
   menuDanger: {
@@ -289,14 +291,15 @@ const styles = StyleSheet.create({
     backgroundColor: '#f3f4f6',
   },
   monthNavText: {
+    fontFamily: fonts.displayMedium,
     fontSize: 22,
     lineHeight: 26,
     color: '#111111',
-    fontWeight: '500',
   },
   monthLabel: {
+    fontFamily: fonts.displaySemi,
     fontSize: 18,
-    fontWeight: '600',
+    letterSpacing: -0.2,
     color: '#111111',
   },
   chartLoading: {
@@ -312,13 +315,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   addButtonText: {
+    fontFamily: fonts.bodySemi,
     color: '#ffffff',
     fontSize: 16,
-    fontWeight: '600',
   },
   sectionLabel: {
+    fontFamily: fonts.displaySemi,
     fontSize: 15,
-    fontWeight: '600',
     color: '#111111',
     marginTop: 4,
   },
@@ -327,11 +330,12 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   emptyTitle: {
+    fontFamily: fonts.displaySemi,
     fontSize: 18,
-    fontWeight: '600',
     color: '#111111',
   },
   emptyBody: {
+    fontFamily: fonts.body,
     fontSize: 15,
     color: '#666666',
   },
@@ -344,13 +348,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   dayLabel: {
-    fontSize: 15,
-    fontWeight: '600',
+    fontFamily: fonts.bodySemi,
+    fontSize: 14,
     color: '#111111',
   },
   dayTotal: {
-    fontSize: 15,
-    fontWeight: '600',
+    fontFamily: fonts.bodySemi,
+    fontSize: 14,
     color: '#666666',
   },
   row: {
@@ -367,20 +371,22 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   merchant: {
+    fontFamily: fonts.bodyMedium,
     fontSize: 16,
     color: '#111111',
-    fontWeight: '500',
   },
   meta: {
+    fontFamily: fonts.body,
     fontSize: 13,
     color: '#888888',
   },
   amount: {
+    fontFamily: fonts.displaySemi,
     fontSize: 16,
-    fontWeight: '600',
     color: '#111111',
   },
   error: {
+    fontFamily: fonts.bodyMedium,
     color: '#9b1c1c',
   },
 });
