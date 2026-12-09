@@ -3,16 +3,20 @@ import { PieChart } from 'react-native-gifted-charts';
 
 import type { MonthSpendSummary } from '@/features/budgets/monthSpend';
 import { formatCentsCad } from '@/lib/money';
+import type { Budget } from '@/types';
 
 type Props = {
   summary: MonthSpendSummary;
+  budgets?: Budget[];
 };
 
 function formatSharePercent(share: number): string {
   return `${Math.round(share * 100)}%`;
 }
 
-export function MonthSpendDonut({ summary }: Props) {
+export function MonthSpendDonut({ summary, budgets = [] }: Props) {
+  const budgetByCategory = new Map(budgets.map((budget) => [budget.category_id, budget]));
+
   if (summary.totalCents === 0) {
     return (
       <View style={styles.emptyChart} accessibilityLabel="No spending this month">
@@ -39,8 +43,8 @@ export function MonthSpendDonut({ summary }: Props) {
         <PieChart
           data={pieData}
           donut
-          radius={110}
-          innerRadius={72}
+          radius={88}
+          innerRadius={58}
           strokeWidth={2}
           strokeColor="#ffffff"
           centerLabelComponent={() => (
@@ -53,20 +57,56 @@ export function MonthSpendDonut({ summary }: Props) {
       </View>
 
       <View style={styles.legend}>
-        {summary.slices.map((slice) => (
-          <View
-            key={slice.categoryId ?? 'uncategorized'}
-            style={styles.legendRow}
-            accessibilityLabel={`${slice.name} ${formatSharePercent(slice.share)} ${formatCentsCad(slice.amountCents)}`}
-          >
-            <View style={[styles.swatch, { backgroundColor: slice.color }]} />
-            <Text style={styles.legendName} numberOfLines={1}>
-              {slice.name}
-            </Text>
-            <Text style={styles.legendShare}>{formatSharePercent(slice.share)}</Text>
-            <Text style={styles.legendAmount}>{formatCentsCad(slice.amountCents)}</Text>
-          </View>
-        ))}
+        {summary.slices.map((slice) => {
+          const budget = slice.categoryId ? budgetByCategory.get(slice.categoryId) : undefined;
+          const overBudget = budget ? slice.amountCents > budget.limit_cents : false;
+          const progress = budget
+            ? budget.limit_cents === 0
+              ? slice.amountCents > 0
+                ? 1
+                : 0
+              : slice.amountCents / budget.limit_cents
+            : 0;
+
+          return (
+            <View
+              key={slice.categoryId ?? 'uncategorized'}
+              style={styles.legendRow}
+              accessibilityLabel={
+                budget
+                  ? `${slice.name} ${formatCentsCad(slice.amountCents)} of ${formatCentsCad(budget.limit_cents)}${overBudget ? ', over budget' : ''}`
+                  : `${slice.name} ${formatSharePercent(slice.share)} ${formatCentsCad(slice.amountCents)}`
+              }
+            >
+              <View style={[styles.swatch, { backgroundColor: slice.color }]} />
+              <View style={styles.legendBody}>
+                <View style={styles.legendTop}>
+                  <Text style={styles.legendName} numberOfLines={1}>
+                    {slice.name}
+                  </Text>
+                  <Text style={[styles.legendAmount, overBudget ? styles.over : null]}>
+                    {budget
+                      ? `${formatCentsCad(slice.amountCents)} / ${formatCentsCad(budget.limit_cents)}`
+                      : `${formatSharePercent(slice.share)} · ${formatCentsCad(slice.amountCents)}`}
+                  </Text>
+                </View>
+                {budget ? (
+                  <View style={styles.track}>
+                    <View
+                      style={[
+                        styles.fill,
+                        {
+                          width: `${Math.min(progress, 1) * 100}%`,
+                          backgroundColor: overBudget ? '#9b1c1c' : slice.color,
+                        },
+                      ]}
+                    />
+                  </View>
+                ) : null}
+              </View>
+            </View>
+          );
+        })}
       </View>
     </View>
   );
@@ -74,7 +114,7 @@ export function MonthSpendDonut({ summary }: Props) {
 
 const styles = StyleSheet.create({
   wrap: {
-    gap: 20,
+    gap: 12,
     alignItems: 'center',
   },
   chart: {
@@ -86,69 +126,83 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   centerAmount: {
-    fontSize: 20,
+    fontSize: 17,
     fontWeight: '700',
     color: '#111111',
   },
   centerHint: {
-    fontSize: 13,
+    fontSize: 11,
     color: '#666666',
-    marginTop: 2,
+    marginTop: 1,
   },
   emptyChart: {
     alignItems: 'center',
-    paddingVertical: 8,
+    paddingVertical: 4,
   },
   emptyRing: {
-    width: 220,
-    height: 220,
-    borderRadius: 110,
-    borderWidth: 28,
+    width: 176,
+    height: 176,
+    borderRadius: 88,
+    borderWidth: 22,
     borderColor: '#e5e7eb',
     alignItems: 'center',
     justifyContent: 'center',
   },
   emptyCenterLabel: {
-    fontSize: 22,
+    fontSize: 18,
     fontWeight: '700',
     color: '#111111',
   },
   emptyCenterHint: {
-    fontSize: 13,
+    fontSize: 12,
     color: '#666666',
     marginTop: 2,
   },
   legend: {
     width: '100%',
-    gap: 10,
+    gap: 6,
   },
   legendRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 8,
   },
   swatch: {
-    width: 12,
-    height: 12,
-    borderRadius: 6,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+  },
+  legendBody: {
+    flex: 1,
+    gap: 3,
+  },
+  legendTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   legendName: {
     flex: 1,
-    fontSize: 15,
+    fontSize: 13,
     color: '#111111',
     fontWeight: '500',
   },
-  legendShare: {
-    fontSize: 14,
-    color: '#666666',
-    minWidth: 40,
-    textAlign: 'right',
-  },
   legendAmount: {
-    fontSize: 15,
+    fontSize: 12,
     fontWeight: '600',
-    color: '#111111',
-    minWidth: 72,
-    textAlign: 'right',
+    color: '#444444',
+  },
+  over: {
+    color: '#9b1c1c',
+  },
+  track: {
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: '#e5e7eb',
+    overflow: 'hidden',
+  },
+  fill: {
+    height: '100%',
+    borderRadius: 2,
   },
 });

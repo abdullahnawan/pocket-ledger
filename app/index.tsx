@@ -3,8 +3,6 @@ import { useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useAuth } from '@/features/auth/AuthProvider';
-import { BudgetProgressList } from '@/features/budgets/BudgetProgressList';
-import { buildBudgetProgress } from '@/features/budgets/budgetProgress';
 import { MonthSpendDonut } from '@/features/budgets/MonthSpendDonut';
 import {
   addMonths,
@@ -24,6 +22,7 @@ export default function Index() {
   const transactionsQuery = useTransactions();
   const categoriesQuery = useCategories();
   const [monthKey, setMonthKey] = useState(() => monthKeyFromDate(new Date()));
+  const [menuOpen, setMenuOpen] = useState(false);
   const budgetsQuery = useBudgets(monthKey);
 
   const summary = useMemo(
@@ -34,16 +33,6 @@ export default function Index() {
         monthKey,
       ),
     [transactionsQuery.data, categoriesQuery.data, monthKey],
-  );
-
-  const budgetRows = useMemo(
-    () =>
-      buildBudgetProgress({
-        categories: categoriesQuery.data ?? [],
-        budgets: budgetsQuery.data ?? [],
-        spendSlices: summary.slices,
-      }),
-    [categoriesQuery.data, budgetsQuery.data, summary.slices],
   );
 
   const categoryName = useMemo(
@@ -85,17 +74,60 @@ export default function Index() {
           <View style={styles.headerBlock}>
             <View style={styles.header} accessibilityLabel={`Pocket Ledger, ${session.user.email}`}>
               <Text style={styles.title}>Pocket Ledger</Text>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Sign out"
-                onPress={() => {
-                  void signOut();
-                }}
-                hitSlop={8}
-              >
-                <Text style={styles.signOut}>Sign out</Text>
-              </Pressable>
+              <View style={styles.headerActions}>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={menuOpen ? 'Close menu' : 'Open menu'}
+                  onPress={() => setMenuOpen((open) => !open)}
+                  hitSlop={8}
+                  style={styles.menuButton}
+                >
+                  <Text style={styles.menuButtonText}>{menuOpen ? 'Close' : 'More'}</Text>
+                </Pressable>
+              </View>
             </View>
+
+            {menuOpen ? (
+              <View style={styles.menu} accessibilityLabel="More options">
+                <Link href={`/budgets?month=${monthKey}` as Href} asChild>
+                  <Pressable
+                    accessibilityRole="button"
+                    style={styles.menuItem}
+                    onPress={() => setMenuOpen(false)}
+                  >
+                    <Text style={styles.menuItemText}>Budgets</Text>
+                  </Pressable>
+                </Link>
+                <Link href={'/categories' as Href} asChild>
+                  <Pressable
+                    accessibilityRole="button"
+                    style={styles.menuItem}
+                    onPress={() => setMenuOpen(false)}
+                  >
+                    <Text style={styles.menuItemText}>Categories</Text>
+                  </Pressable>
+                </Link>
+                <Link href={'/import' as Href} asChild>
+                  <Pressable
+                    accessibilityRole="button"
+                    style={styles.menuItem}
+                    onPress={() => setMenuOpen(false)}
+                  >
+                    <Text style={styles.menuItemText}>Import CSV</Text>
+                  </Pressable>
+                </Link>
+                <Pressable
+                  accessibilityRole="button"
+                  style={styles.menuItem}
+                  onPress={() => {
+                    setMenuOpen(false);
+                    void signOut();
+                  }}
+                >
+                  <Text style={[styles.menuItemText, styles.menuDanger]}>Sign out</Text>
+                </Pressable>
+              </View>
+            ) : null}
 
             <View style={styles.monthRow}>
               <Pressable
@@ -122,29 +154,8 @@ export default function Index() {
                 <ActivityIndicator color="#208AEF" />
               </View>
             ) : (
-              <MonthSpendDonut summary={summary} />
+              <MonthSpendDonut summary={summary} budgets={budgetsQuery.data ?? []} />
             )}
-
-            <Text style={styles.sectionLabel}>Budgets</Text>
-            <BudgetProgressList rows={budgetRows} />
-
-            <View style={styles.navRow}>
-              <Link href={`/budgets?month=${monthKey}` as Href} asChild>
-                <Pressable accessibilityRole="button" style={styles.secondaryButton}>
-                  <Text style={styles.secondaryButtonText}>Budgets</Text>
-                </Pressable>
-              </Link>
-              <Link href={'/categories' as Href} asChild>
-                <Pressable accessibilityRole="button" style={styles.secondaryButton}>
-                  <Text style={styles.secondaryButtonText}>Categories</Text>
-                </Pressable>
-              </Link>
-              <Link href={'/import' as Href} asChild>
-                <Pressable accessibilityRole="button" style={styles.secondaryButton}>
-                  <Text style={styles.secondaryButtonText}>Import</Text>
-                </Pressable>
-              </Link>
-            </View>
 
             <Link href={'/add' as Href} asChild>
               <Pressable accessibilityRole="button" style={styles.addButton}>
@@ -212,7 +223,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   headerBlock: {
-    gap: 12,
+    gap: 10,
     paddingTop: 8,
     marginBottom: 4,
   },
@@ -227,10 +238,41 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#111111',
   },
-  signOut: {
+  headerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  menuButton: {
+    paddingVertical: 4,
+    paddingHorizontal: 4,
+  },
+  menuButtonText: {
     color: '#208AEF',
     fontSize: 14,
     fontWeight: '600',
+  },
+  menu: {
+    backgroundColor: '#f8fafc',
+    borderRadius: 10,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#e2e8f0',
+    overflow: 'hidden',
+  },
+  menuItem: {
+    minHeight: 44,
+    paddingHorizontal: 14,
+    justifyContent: 'center',
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#e2e8f0',
+  },
+  menuItemText: {
+    fontSize: 15,
+    fontWeight: '500',
+    color: '#111111',
+  },
+  menuDanger: {
+    color: '#9b1c1c',
   },
   monthRow: {
     flexDirection: 'row',
@@ -258,7 +300,7 @@ const styles = StyleSheet.create({
     color: '#111111',
   },
   chartLoading: {
-    minHeight: 220,
+    minHeight: 180,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -272,24 +314,6 @@ const styles = StyleSheet.create({
   addButtonText: {
     color: '#ffffff',
     fontSize: 16,
-    fontWeight: '600',
-  },
-  navRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-  },
-  secondaryButton: {
-    backgroundColor: '#f3f4f6',
-    borderRadius: 10,
-    minHeight: 40,
-    paddingHorizontal: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  secondaryButtonText: {
-    color: '#111111',
-    fontSize: 14,
     fontWeight: '600',
   },
   sectionLabel: {
