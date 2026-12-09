@@ -17,3 +17,7 @@ export type BudgetUpdate = Database['public']['Tables']['budgets']['Update'];
 export type Import = Database['public']['Tables']['imports']['Row'];
 export type ImportInsert = Database['public']['Tables']['imports']['Insert'];
 export type ImportUpdate = Database['public']['Tables']['imports']['Update'];
+
+export type PlaidItem = Database['public']['Tables']['plaid_items']['Row'];
+export type PlaidItemInsert = Database['public']['Tables']['plaid_items']['Insert'];
+export type PlaidItemUpdate = Database['public']['Tables']['plaid_items']['Update'];

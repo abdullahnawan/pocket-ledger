@@ -36,7 +36,8 @@
     "react-native-screens": "~4.30.0",
     "react-native-svg": "^15.16.2",
     "react-native-web": "~0.21.4",
-    "react-native-worklets": "0.13.0"
+    "react-native-worklets": "0.13.0",
+    "react-plaid-link": "^5.0.0"
   },
   "devDependencies": {
     "@testing-library/react-native": "^14.1.0",

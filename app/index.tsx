@@ -117,6 +117,15 @@ export default function Index() {
                     <Text style={styles.menuItemText}>Import CSV</Text>
                   </Pressable>
                 </Link>
+                <Link href={'/banks' as Href} asChild>
+                  <Pressable
+                    accessibilityRole="button"
+                    style={styles.menuItem}
+                    onPress={() => setMenuOpen(false)}
+                  >
+                    <Text style={styles.menuItemText}>Connect bank</Text>
+                  </Pressable>
+                </Link>
                 <Pressable
                   accessibilityRole="button"
                   style={styles.menuItem}
