@@ -6,7 +6,7 @@ import { PurchaseForm } from '@/features/transactions/PurchaseForm';
 
 export default function AddPurchaseScreen() {
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
       <View style={styles.header}>
         <Link href="/" style={styles.back}>
           Back
@@ -24,17 +24,20 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
   },
   header: {
-    paddingHorizontal: 24,
-    paddingTop: 8,
-    gap: 4,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 6,
+    minHeight: 40,
   },
   back: {
     color: '#208AEF',
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: '600',
   },
   title: {
-    fontSize: 24,
+    fontSize: 17,
     fontWeight: '600',
     color: '#111111',
   },

@@ -83,16 +83,15 @@ export default function Index() {
         contentContainerStyle={styles.list}
         ListHeaderComponent={
           <View style={styles.headerBlock}>
-            <View style={styles.header}>
-              <View style={styles.headerText}>
-                <Text style={styles.title}>Pocket Ledger</Text>
-                <Text style={styles.subtitle}>{session.user.email}</Text>
-              </View>
+            <View style={styles.header} accessibilityLabel={`Pocket Ledger, ${session.user.email}`}>
+              <Text style={styles.title}>Pocket Ledger</Text>
               <Pressable
                 accessibilityRole="button"
+                accessibilityLabel="Sign out"
                 onPress={() => {
                   void signOut();
                 }}
+                hitSlop={8}
               >
                 <Text style={styles.signOut}>Sign out</Text>
               </Pressable>
@@ -208,56 +207,48 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   list: {
-    paddingHorizontal: 24,
+    paddingHorizontal: 16,
     paddingBottom: 32,
-    gap: 16,
+    gap: 12,
   },
   headerBlock: {
-    gap: 16,
-    paddingTop: 16,
-    marginBottom: 8,
+    gap: 12,
+    paddingTop: 8,
+    marginBottom: 4,
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    gap: 12,
-  },
-  headerText: {
-    flex: 1,
-    gap: 4,
+    alignItems: 'center',
+    minHeight: 32,
   },
   title: {
-    fontSize: 24,
+    fontSize: 17,
     fontWeight: '600',
     color: '#111111',
   },
-  subtitle: {
-    fontSize: 14,
-    color: '#666666',
-  },
   signOut: {
     color: '#208AEF',
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: '600',
   },
   monthRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    minHeight: 44,
+    minHeight: 36,
   },
   monthNav: {
-    width: 44,
-    height: 44,
+    width: 36,
+    height: 36,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 22,
+    borderRadius: 18,
     backgroundColor: '#f3f4f6',
   },
   monthNavText: {
-    fontSize: 28,
-    lineHeight: 32,
+    fontSize: 22,
+    lineHeight: 26,
     color: '#111111',
     fontWeight: '500',
   },

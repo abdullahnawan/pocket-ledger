@@ -1,14 +1,6 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import {
-  ActivityIndicator,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useCategories } from '@/features/categories/useCategories';
@@ -131,34 +123,26 @@ export function PurchaseForm({ mode, initial }: PurchaseFormProps) {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
+    <View style={styles.container}>
       <Text style={styles.amount}>{formatCentsCad(amountCents)}</Text>
 
-      <Text style={styles.label}>Merchant</Text>
       <TextInput
         accessibilityLabel="Merchant"
         onChangeText={setMerchant}
-        placeholder="Where did you spend?"
+        placeholder="Merchant"
         style={styles.input}
         testID="merchant-input"
         value={merchant}
       />
 
-      <Text style={styles.label}>Category</Text>
-      {selectedCategory ? (
-        <Text style={styles.selectedHint}>Selected: {selectedCategory.name}</Text>
-      ) : (
-        <Text style={styles.selectedHint}>Tap a category below</Text>
-      )}
-
       {categories.length === 0 ? (
         <Text accessibilityRole="alert" style={styles.error}>
-          No categories yet. Sign out, create a new account, or ask for a category backfill.
+          No categories yet.
         </Text>
       ) : (
-        <View style={styles.categoryList} testID="category-list">
+        <View style={styles.chipWrap} testID="category-list">
           {categories.map((category) => (
-            <CategoryRow
+            <CategoryChip
               key={category.id}
               category={category}
               selected={selectedCategory?.id === category.id}
@@ -168,7 +152,6 @@ export function PurchaseForm({ mode, initial }: PurchaseFormProps) {
         </View>
       )}
 
-      <Text style={styles.label}>Amount</Text>
       <View style={styles.keypad}>
         {['1', '2', '3', '4', '5', '6', '7', '8', '9', '00', '0', '⌫'].map((key) => (
           <Pressable
@@ -183,25 +166,25 @@ export function PurchaseForm({ mode, initial }: PurchaseFormProps) {
         ))}
       </View>
 
-      <Text style={styles.label}>Date (YYYY-MM-DD)</Text>
-      <TextInput
-        accessibilityLabel="Date"
-        autoCapitalize="none"
-        onChangeText={setOccurredOn}
-        style={styles.input}
-        testID="date-input"
-        value={occurredOn}
-      />
-
-      <Text style={styles.label}>Note</Text>
-      <TextInput
-        accessibilityLabel="Note"
-        onChangeText={setNote}
-        placeholder="Optional"
-        style={styles.input}
-        testID="note-input"
-        value={note}
-      />
+      <View style={styles.metaRow}>
+        <TextInput
+          accessibilityLabel="Date"
+          autoCapitalize="none"
+          onChangeText={setOccurredOn}
+          placeholder="YYYY-MM-DD"
+          style={[styles.input, styles.metaInput]}
+          testID="date-input"
+          value={occurredOn}
+        />
+        <TextInput
+          accessibilityLabel="Note"
+          onChangeText={setNote}
+          placeholder="Note (optional)"
+          style={[styles.input, styles.metaInput]}
+          testID="note-input"
+          value={note}
+        />
+      </View>
 
       {formError ? (
         <Text accessibilityRole="alert" style={styles.error}>
@@ -225,7 +208,7 @@ export function PurchaseForm({ mode, initial }: PurchaseFormProps) {
           </Text>
         )}
       </Pressable>
-    </ScrollView>
+    </View>
   );
 }
 
@@ -233,7 +216,7 @@ function uniqueOccurrenceIndex(): number {
   return Date.now();
 }
 
-function CategoryRow({
+function CategoryChip({
   category,
   selected,
   onPress,
@@ -248,23 +231,24 @@ function CategoryRow({
       accessibilityState={{ selected }}
       accessibilityLabel={`Category ${category.name}`}
       onPress={onPress}
-      style={[styles.categoryRow, selected ? styles.categoryRowSelected : null]}
+      style={[styles.chip, selected ? styles.chipSelected : null]}
       testID={`category-${category.name}`}
     >
       <View style={[styles.swatch, { backgroundColor: category.color }]} />
-      <Text style={[styles.categoryName, selected ? styles.categoryNameSelected : null]}>
+      <Text style={[styles.chipText, selected ? styles.chipTextSelected : null]} numberOfLines={1}>
         {category.name}
       </Text>
-      {selected ? <Text style={styles.checkmark}>✓</Text> : null}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    padding: 24,
-    gap: 10,
-    paddingBottom: 48,
+    flex: 1,
+    paddingHorizontal: 16,
+    paddingTop: 4,
+    paddingBottom: 12,
+    gap: 8,
   },
   centered: {
     flex: 1,
@@ -278,99 +262,90 @@ const styles = StyleSheet.create({
     fontSize: 15,
   },
   amount: {
-    fontSize: 40,
+    fontSize: 32,
     fontWeight: '700',
     textAlign: 'center',
     color: '#111111',
-    marginVertical: 8,
   },
   keypad: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'center',
-    gap: 8,
-    marginBottom: 8,
+    justifyContent: 'space-between',
+    rowGap: 6,
   },
   key: {
-    width: '30%',
-    minHeight: 52,
-    borderRadius: 10,
+    width: '32%',
+    minHeight: 44,
+    borderRadius: 8,
     backgroundColor: '#f2f2f2',
     alignItems: 'center',
     justifyContent: 'center',
   },
   keyText: {
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: '600',
     color: '#111111',
-  },
-  label: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#111111',
-    marginTop: 4,
-  },
-  selectedHint: {
-    fontSize: 14,
-    color: '#666666',
-    marginBottom: 4,
   },
   input: {
     borderWidth: 1,
     borderColor: '#cccccc',
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    fontSize: 16,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    fontSize: 15,
     color: '#111111',
-    minHeight: 48,
+    minHeight: 40,
   },
-  categoryList: {
+  metaRow: {
+    flexDirection: 'row',
     gap: 8,
   },
-  categoryRow: {
+  metaInput: {
+    flex: 1,
+  },
+  chipWrap: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+  },
+  chip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    minHeight: 48,
+    gap: 6,
+    minHeight: 32,
+    paddingHorizontal: 10,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: '#cccccc',
-    borderRadius: 10,
-    paddingHorizontal: 12,
     backgroundColor: '#ffffff',
   },
-  categoryRowSelected: {
+  chipSelected: {
     borderColor: '#208AEF',
     backgroundColor: '#eef6ff',
   },
   swatch: {
-    width: 16,
-    height: 16,
-    borderRadius: 8,
+    width: 10,
+    height: 10,
+    borderRadius: 5,
   },
-  categoryName: {
-    flex: 1,
-    fontSize: 16,
+  chipText: {
+    fontSize: 13,
     color: '#111111',
     fontWeight: '500',
   },
-  categoryNameSelected: {
+  chipTextSelected: {
     fontWeight: '700',
-  },
-  checkmark: {
-    fontSize: 18,
-    color: '#208AEF',
-    fontWeight: '700',
+    color: '#0b5cab',
   },
   error: {
     color: '#9b1c1c',
-    fontSize: 14,
+    fontSize: 13,
   },
   saveButton: {
-    marginTop: 8,
+    marginTop: 'auto',
     backgroundColor: '#208AEF',
     borderRadius: 10,
-    minHeight: 52,
+    minHeight: 44,
     alignItems: 'center',
     justifyContent: 'center',
   },
