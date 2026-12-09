@@ -1,7 +1,15 @@
 import { Link, Redirect, type Href } from 'expo-router';
+import { useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useAuth } from '@/features/auth/AuthProvider';
+import { MonthSpendDonut } from '@/features/budgets/MonthSpendDonut';
+import {
+  addMonths,
+  formatMonthLabel,
+  monthKeyFromDate,
+  summarizeMonthSpendByCategory,
+} from '@/features/budgets/monthSpend';
 import { useCategories } from '@/features/categories/useCategories';
 import { groupTransactionsByDay } from '@/features/transactions/groupByDay';
 import { useTransactions } from '@/features/transactions/useTransactions';
@@ -12,6 +20,30 @@ export default function Index() {
   const { session, isLoading, signOut } = useAuth();
   const transactionsQuery = useTransactions();
   const categoriesQuery = useCategories();
+  const [monthKey, setMonthKey] = useState(() => monthKeyFromDate(new Date()));
+
+  const summary = useMemo(
+    () =>
+      summarizeMonthSpendByCategory(
+        transactionsQuery.data ?? [],
+        categoriesQuery.data ?? [],
+        monthKey,
+      ),
+    [transactionsQuery.data, categoriesQuery.data, monthKey],
+  );
+
+  const categoryName = useMemo(
+    () => new Map((categoriesQuery.data ?? []).map((category) => [category.id, category.name])),
+    [categoriesQuery.data],
+  );
+
+  const groups = useMemo(
+    () =>
+      groupTransactionsByDay(
+        (transactionsQuery.data ?? []).filter((tx) => tx.occurred_on.startsWith(`${monthKey}-`)),
+      ),
+    [transactionsQuery.data, monthKey],
+  );
 
   if (isLoading) {
     return (
@@ -29,57 +61,79 @@ export default function Index() {
     return <Redirect href="/sign-in" />;
   }
 
-  const categoryName = new Map(
-    (categoriesQuery.data ?? []).map((category) => [category.id, category.name]),
-  );
-  const groups = groupTransactionsByDay(transactionsQuery.data ?? []);
-
   return (
     <View style={styles.screen}>
-      <View style={styles.header}>
-        <View style={styles.headerText}>
-          <Text style={styles.title}>Pocket Ledger</Text>
-          <Text style={styles.subtitle}>{session.user.email}</Text>
-        </View>
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => {
-            void signOut();
-          }}
-        >
-          <Text style={styles.signOut}>Sign out</Text>
-        </Pressable>
-      </View>
-
-      <Link href={'/add' as Href} asChild>
-        <Pressable accessibilityRole="button" style={styles.addButton}>
-          <Text style={styles.addButtonText}>Add purchase</Text>
-        </Pressable>
-      </Link>
-
-      {transactionsQuery.isPending ? (
-        <View style={styles.centered}>
-          <ActivityIndicator color="#208AEF" />
-        </View>
-      ) : null}
-
-      {transactionsQuery.isError ? (
-        <Text style={styles.error}>Could not load transactions.</Text>
-      ) : null}
-
-      {!transactionsQuery.isPending && groups.length === 0 ? (
-        <View style={styles.empty}>
-          <Text style={styles.emptyTitle}>No purchases yet</Text>
-          <Text style={styles.emptyBody}>
-            Log your first one — it should take under 10 seconds.
-          </Text>
-        </View>
-      ) : null}
-
       <FlatList
         data={groups}
         keyExtractor={(item) => item.occurredOn}
         contentContainerStyle={styles.list}
+        ListHeaderComponent={
+          <View style={styles.headerBlock}>
+            <View style={styles.header}>
+              <View style={styles.headerText}>
+                <Text style={styles.title}>Pocket Ledger</Text>
+                <Text style={styles.subtitle}>{session.user.email}</Text>
+              </View>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => {
+                  void signOut();
+                }}
+              >
+                <Text style={styles.signOut}>Sign out</Text>
+              </Pressable>
+            </View>
+
+            <View style={styles.monthRow}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Previous month"
+                onPress={() => setMonthKey((current) => addMonths(current, -1))}
+                style={styles.monthNav}
+              >
+                <Text style={styles.monthNavText}>‹</Text>
+              </Pressable>
+              <Text style={styles.monthLabel}>{formatMonthLabel(monthKey)}</Text>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Next month"
+                onPress={() => setMonthKey((current) => addMonths(current, 1))}
+                style={styles.monthNav}
+              >
+                <Text style={styles.monthNavText}>›</Text>
+              </Pressable>
+            </View>
+
+            {transactionsQuery.isPending || categoriesQuery.isPending ? (
+              <View style={styles.chartLoading}>
+                <ActivityIndicator color="#208AEF" />
+              </View>
+            ) : (
+              <MonthSpendDonut summary={summary} />
+            )}
+
+            <Link href={'/add' as Href} asChild>
+              <Pressable accessibilityRole="button" style={styles.addButton}>
+                <Text style={styles.addButtonText}>Add purchase</Text>
+              </Pressable>
+            </Link>
+
+            {transactionsQuery.isError ? (
+              <Text style={styles.error}>Could not load transactions.</Text>
+            ) : null}
+
+            {!transactionsQuery.isPending && groups.length === 0 ? (
+              <View style={styles.empty}>
+                <Text style={styles.emptyTitle}>No purchases this month</Text>
+                <Text style={styles.emptyBody}>
+                  Log one, or switch months to see earlier spending.
+                </Text>
+              </View>
+            ) : (
+              <Text style={styles.sectionLabel}>This month</Text>
+            )}
+          </View>
+        }
         renderItem={({ item: group }) => (
           <View style={styles.dayGroup}>
             <View style={styles.dayHeader}>
@@ -112,15 +166,23 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: '#ffffff',
-    paddingTop: 16,
   },
   centered: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  header: {
+  list: {
     paddingHorizontal: 24,
+    paddingBottom: 32,
+    gap: 16,
+  },
+  headerBlock: {
+    gap: 16,
+    paddingTop: 16,
+    marginBottom: 8,
+  },
+  header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
@@ -144,10 +206,37 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '600',
   },
+  monthRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    minHeight: 44,
+  },
+  monthNav: {
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 22,
+    backgroundColor: '#f3f4f6',
+  },
+  monthNavText: {
+    fontSize: 28,
+    lineHeight: 32,
+    color: '#111111',
+    fontWeight: '500',
+  },
+  monthLabel: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#111111',
+  },
+  chartLoading: {
+    minHeight: 220,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   addButton: {
-    marginHorizontal: 24,
-    marginTop: 16,
-    marginBottom: 8,
     backgroundColor: '#208AEF',
     borderRadius: 10,
     minHeight: 48,
@@ -159,14 +248,14 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
   },
-  list: {
-    paddingHorizontal: 24,
-    paddingBottom: 32,
-    gap: 16,
+  sectionLabel: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#111111',
+    marginTop: 4,
   },
   empty: {
-    paddingHorizontal: 24,
-    paddingTop: 32,
+    paddingTop: 8,
     gap: 8,
   },
   emptyTitle: {
@@ -225,7 +314,5 @@ const styles = StyleSheet.create({
   },
   error: {
     color: '#9b1c1c',
-    paddingHorizontal: 24,
-    marginTop: 12,
   },
 });
