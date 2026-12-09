@@ -127,9 +127,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   centerAmount: {
-    fontFamily: fonts.display,
+    fontFamily: fonts.money,
     fontSize: 20,
-    letterSpacing: -0.4,
+    letterSpacing: 0,
     color: '#111111',
   },
   centerHint: {
@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   emptyCenterLabel: {
-    fontFamily: fonts.display,
+    fontFamily: fonts.money,
     fontSize: 18,
     color: '#111111',
   },
@@ -192,7 +192,7 @@ const styles = StyleSheet.create({
     color: '#111111',
   },
   legendAmount: {
-    fontFamily: fonts.bodySemi,
+    fontFamily: fonts.moneySemi,
     fontSize: 12,
     color: '#444444',
   },

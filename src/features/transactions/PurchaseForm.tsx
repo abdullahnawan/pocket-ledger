@@ -264,9 +264,9 @@ const styles = StyleSheet.create({
     fontSize: 15,
   },
   amount: {
-    fontFamily: fonts.display,
-    fontSize: 36,
-    letterSpacing: -0.8,
+    fontFamily: fonts.money,
+    fontSize: 34,
+    letterSpacing: 0,
     textAlign: 'center',
     color: '#111111',
   },
@@ -285,7 +285,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   keyText: {
-    fontFamily: fonts.displaySemi,
+    fontFamily: fonts.moneySemi,
     fontSize: 20,
     color: '#111111',
   },

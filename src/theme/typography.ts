@@ -1,6 +1,6 @@
 /**
- * Syne = display / brand / money (quirky geometric).
- * Manrope = UI body (friendly rounded sans).
+ * Syne = brand / section titles only (quirky geometric).
+ * Manrope = body UI and all money/numbers (clear, easy to scan).
  * Use the face name directly — don't also set fontWeight, or RN can double-bold.
  */
 export const fonts = {
@@ -11,4 +11,7 @@ export const fonts = {
   bodyMedium: 'Manrope_500Medium',
   bodySemi: 'Manrope_600SemiBold',
   bodyBold: 'Manrope_700Bold',
+  /** Amounts, keypad digits, totals — always Manrope. */
+  money: 'Manrope_700Bold',
+  moneySemi: 'Manrope_600SemiBold',
 } as const;

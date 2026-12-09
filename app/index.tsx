@@ -291,7 +291,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#f3f4f6',
   },
   monthNavText: {
-    fontFamily: fonts.displayMedium,
+    fontFamily: fonts.bodySemi,
     fontSize: 22,
     lineHeight: 26,
     color: '#111111',
@@ -353,7 +353,7 @@ const styles = StyleSheet.create({
     color: '#111111',
   },
   dayTotal: {
-    fontFamily: fonts.bodySemi,
+    fontFamily: fonts.moneySemi,
     fontSize: 14,
     color: '#666666',
   },
@@ -381,7 +381,7 @@ const styles = StyleSheet.create({
     color: '#888888',
   },
   amount: {
-    fontFamily: fonts.displaySemi,
+    fontFamily: fonts.moneySemi,
     fontSize: 16,
     color: '#111111',
   },
