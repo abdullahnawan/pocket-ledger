@@ -55,6 +55,8 @@ Deno.serve(async (req: Request) => {
       });
     }
 
+    const webhookUrl = `${supabaseUrl.replace(/\/$/, "")}/functions/v1/plaid-webhook`;
+
     const plaidRes = await fetch(`${plaidBaseUrl()}/link/token/create`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -66,6 +68,7 @@ Deno.serve(async (req: Request) => {
         products: ["transactions"],
         country_codes: ["CA"],
         language: "en",
+        webhook: webhookUrl,
       }),
     });
 

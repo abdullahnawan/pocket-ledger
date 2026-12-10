@@ -20,8 +20,12 @@
 - Rows land in `transactions` with `source = 'plaid'`, `plaid_transaction_id`, and `dedupe_hash`
 - Banks screen: sync after connect + **Sync transactions now**
 
+## Shipped: pull-to-refresh + webhook
+- Home list: pull to refresh syncs linked banks then reloads transactions
+- Edge Function `plaid-webhook` handles `SYNC_UPDATES_AVAILABLE` (JWT verified)
+- Link token create + `/item/webhook/update` point at the webhook URL
+
 ## Not done yet (next slices)
-- Webhook / pull-to-refresh sync
 - Native Link via EAS development build (`react-native-plaid-link-sdk`)
 
 ## Important limits

@@ -1,6 +1,14 @@
 import { Link, Redirect, type Href } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useCallback, useMemo, useState } from 'react';
+import {
+  ActivityIndicator,
+  FlatList,
+  Pressable,
+  RefreshControl,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { MonthSpendDonut } from '@/features/budgets/MonthSpendDonut';
@@ -12,6 +20,8 @@ import {
 } from '@/features/budgets/monthSpend';
 import { useBudgets } from '@/features/budgets/useBudgets';
 import { useCategories } from '@/features/categories/useCategories';
+import { refreshHomeWithPlaid } from '@/features/plaid/refreshHomeWithPlaid';
+import { usePlaidItems, useSyncPlaidTransactions } from '@/features/plaid/usePlaidItems';
 import { groupTransactionsByDay } from '@/features/transactions/groupByDay';
 import { useTransactions } from '@/features/transactions/useTransactions';
 import { formatDisplayDate } from '@/lib/date';
@@ -22,9 +32,27 @@ export default function Index() {
   const { session, isLoading, signOut } = useAuth();
   const transactionsQuery = useTransactions();
   const categoriesQuery = useCategories();
+  const plaidItemsQuery = usePlaidItems();
+  const syncPlaid = useSyncPlaidTransactions();
   const [monthKey, setMonthKey] = useState(() => monthKeyFromDate(new Date()));
   const [menuOpen, setMenuOpen] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const budgetsQuery = useBudgets(monthKey);
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    try {
+      await refreshHomeWithPlaid({
+        hasLinkedBank: (plaidItemsQuery.data?.length ?? 0) > 0,
+        syncPlaid: () => syncPlaid.mutateAsync(undefined),
+        refetchTransactions: async () => {
+          await transactionsQuery.refetch();
+        },
+      });
+    } finally {
+      setRefreshing(false);
+    }
+  }, [plaidItemsQuery.data?.length, syncPlaid, transactionsQuery]);
 
   const summary = useMemo(
     () =>
@@ -71,6 +99,16 @@ export default function Index() {
         data={groups}
         keyExtractor={(item) => item.occurredOn}
         contentContainerStyle={styles.list}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={() => {
+              void onRefresh();
+            }}
+            tintColor="#208AEF"
+            colors={['#208AEF']}
+          />
+        }
         ListHeaderComponent={
           <View style={styles.headerBlock}>
             <View style={styles.header} accessibilityLabel={`Pocket Ledger, ${session.user.email}`}>
