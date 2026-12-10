@@ -60,3 +60,38 @@ export async function exchangePlaidPublicToken(input: {
   }
   return data.item as PlaidItemMeta;
 }
+
+export type PlaidSyncTotals = {
+  added: number;
+  modified: number;
+  removed: number;
+  skipped_duplicates: number;
+};
+
+export type PlaidSyncResult = {
+  summaries: {
+    plaid_item_id: string;
+    institution_name: string | null;
+    added: number;
+    modified: number;
+    removed: number;
+    skipped_duplicates: number;
+  }[];
+  totals: PlaidSyncTotals;
+};
+
+export async function syncPlaidTransactions(input?: {
+  plaidItemId?: string;
+}): Promise<PlaidSyncResult> {
+  const { data, error } = await supabase.functions.invoke('plaid-sync-transactions', {
+    body: input?.plaidItemId ? { plaid_item_id: input.plaidItemId } : {},
+  });
+
+  if (error) {
+    throw error;
+  }
+  if (!data?.totals) {
+    throw new Error(data?.error ?? 'Plaid sync failed.');
+  }
+  return data as PlaidSyncResult;
+}

@@ -6,6 +6,7 @@ import {
   useCreatePlaidLinkToken,
   useExchangePlaidPublicToken,
   usePlaidItems,
+  useSyncPlaidTransactions,
 } from '@/features/plaid/usePlaidItems';
 import { fonts } from '@/theme/typography';
 
@@ -17,10 +18,24 @@ export function ConnectBankButton() {
   const itemsQuery = usePlaidItems();
   const createToken = useCreatePlaidLinkToken();
   const exchange = useExchangePlaidPublicToken();
+  const sync = useSyncPlaidTransactions();
   const [linkToken, setLinkToken] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const openedForToken = useRef<string | null>(null);
+
+  const runSync = useCallback(
+    async (plaidItemId?: string) => {
+      const result = await sync.mutateAsync(plaidItemId ? { plaidItemId } : undefined);
+      const { added, modified, removed, skipped_duplicates } = result.totals;
+      setMessage(
+        `Synced: ${added} added, ${modified} updated, ${removed} removed` +
+          (skipped_duplicates > 0 ? `, ${skipped_duplicates} duplicates skipped` : '') +
+          '.',
+      );
+    },
+    [sync],
+  );
 
   const onSuccess = useCallback(
     async (
@@ -38,13 +53,14 @@ export function ConnectBankButton() {
               }
             : undefined,
         });
-        setMessage(`Connected ${item.institution_name ?? 'bank'}. Sync comes next.`);
         setLinkToken(null);
+        setMessage(`Connected ${item.institution_name ?? 'bank'}. Syncing…`);
+        await runSync(item.id);
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Could not save the bank link.');
       }
     },
-    [exchange],
+    [exchange, runSync],
   );
 
   const { open, ready } = usePlaidLink({
@@ -88,6 +104,7 @@ export function ConnectBankButton() {
   };
 
   const linked = itemsQuery.data ?? [];
+  const busy = createToken.isPending || exchange.isPending || sync.isPending;
 
   return (
     <View style={styles.wrap}>
@@ -97,7 +114,7 @@ export function ConnectBankButton() {
         onPress={() => {
           void startLink();
         }}
-        disabled={createToken.isPending || exchange.isPending}
+        disabled={busy}
       >
         {createToken.isPending || exchange.isPending ? (
           <ActivityIndicator color="#ffffff" />
@@ -107,13 +124,35 @@ export function ConnectBankButton() {
       </Pressable>
 
       {linked.length > 0 ? (
-        <View style={styles.list}>
-          {linked.map((item) => (
-            <Text key={item.id} style={styles.item}>
-              {item.institution_name ?? item.item_id} · {item.status}
-            </Text>
-          ))}
-        </View>
+        <>
+          <View style={styles.list}>
+            {linked.map((item) => (
+              <Text key={item.id} style={styles.item}>
+                {item.institution_name ?? item.item_id} · {item.status}
+                {item.last_synced_at
+                  ? ` · synced ${new Date(item.last_synced_at).toLocaleString()}`
+                  : ''}
+              </Text>
+            ))}
+          </View>
+          <Pressable
+            accessibilityRole="button"
+            style={styles.secondary}
+            onPress={() => {
+              setError(null);
+              void runSync().catch((err: unknown) => {
+                setError(err instanceof Error ? err.message : 'Sync failed.');
+              });
+            }}
+            disabled={busy}
+          >
+            {sync.isPending ? (
+              <ActivityIndicator color="#111111" />
+            ) : (
+              <Text style={styles.secondaryText}>Sync transactions now</Text>
+            )}
+          </Pressable>
+        </>
       ) : (
         <Text style={styles.hint}>
           Uses Plaid Sandbox until you switch to Development/Production.
@@ -139,6 +178,19 @@ const styles = StyleSheet.create({
     fontFamily: fonts.bodySemi,
     color: '#ffffff',
     fontSize: 16,
+  },
+  secondary: {
+    borderWidth: 1,
+    borderColor: '#111111',
+    borderRadius: 10,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  secondaryText: {
+    fontFamily: fonts.bodySemi,
+    color: '#111111',
+    fontSize: 15,
   },
   list: { gap: 4 },
   item: {

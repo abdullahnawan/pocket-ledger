@@ -15,8 +15,12 @@
    - `PLAID_ENV` = `sandbox`
 4. Hard-refresh the web app → **More → Connect bank** → use Plaid Sandbox credentials (user/pass from Plaid docs).
 
+## Shipped: transaction sync
+- Edge Function `plaid-sync-transactions` uses `/transactions/sync` + cursor
+- Rows land in `transactions` with `source = 'plaid'`, `plaid_transaction_id`, and `dedupe_hash`
+- Banks screen: sync after connect + **Sync transactions now**
+
 ## Not done yet (next slices)
-- Sync transactions from Plaid into `transactions` (`source = 'plaid'`) with `dedupe_hash`
 - Webhook / pull-to-refresh sync
 - Native Link via EAS development build (`react-native-plaid-link-sdk`)
 

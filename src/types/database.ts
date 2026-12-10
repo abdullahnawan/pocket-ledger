@@ -178,6 +178,7 @@ export type Database = {
           model_suggested_category_id: string | null
           note: string | null
           occurred_on: string
+          plaid_transaction_id: string | null
           source: string
           user_id: string
         }
@@ -196,6 +197,7 @@ export type Database = {
           model_suggested_category_id?: string | null
           note?: string | null
           occurred_on: string
+          plaid_transaction_id?: string | null
           source: string
           user_id: string
         }
@@ -213,6 +215,7 @@ export type Database = {
           model_suggested_category_id?: string | null
           note?: string | null
           occurred_on?: string
+          plaid_transaction_id?: string | null
           source?: string
           user_id?: string
         }

@@ -5,7 +5,9 @@ import {
   createPlaidLinkToken,
   exchangePlaidPublicToken,
   fetchPlaidItems,
+  syncPlaidTransactions,
 } from '@/features/plaid/plaidApi';
+import { transactionsQueryKey } from '@/features/transactions/useTransactions';
 
 export const plaidItemsQueryKey = ['plaid_items'] as const;
 
@@ -33,6 +35,20 @@ export function useExchangePlaidPublicToken() {
     mutationFn: exchangePlaidPublicToken,
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: plaidItemsQueryKey });
+    },
+  });
+}
+
+export function useSyncPlaidTransactions() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: syncPlaidTransactions,
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: plaidItemsQueryKey }),
+        queryClient.invalidateQueries({ queryKey: transactionsQueryKey }),
+      ]);
     },
   });
 }
