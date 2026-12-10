@@ -20,12 +20,14 @@ pip install -e ".[dev]"
 pytest
 ruff check .
 ruff format .
+# Regenerate committed synthetic CSV:
+python -m pocket_ml.synthetic
 ```
 
 ## Layout
 
 - `pocket_ml/` — package code (features, train, evaluate, export)
-- `data/synthetic/` — committed hand-made fixtures
+- `data/synthetic/` — committed labeled fixtures (`labeled_transactions.csv`)
 - `data/raw/` — git-ignored real bank exports
 - `reports/` — committed evaluation JSON/markdown
 - `tests/` — pytest

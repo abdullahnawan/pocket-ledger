@@ -1,0 +1,501 @@
+merchant_raw,merchant_clean,category,amount_cents,occurred_on
+  TST*Bell #5928  ,bell,Bills,9428,2026-05-08
+PP*LYFT  #7658  MONTREAL  ON,lyft,Transport,2740,2026-10-23
+  SQ *ShOppERS DRuG mARt #5345 MONTREAL ON  ,shoppers drug mart,Health,7113,2026-05-25
+    PRESTO  #3799    ,presto,Transport,1050,2026-08-21
+  PP*ROGERS #8096 CALGARY ON  ,rogers,Bills,12505,2026-04-15
+SQ*bell #1763,bell,Bills,9789,2026-07-04
+PAYPAL *INDIGO CALGARY ON,indigo,Shopping,7810,2026-07-23
+SQ *UBER OTTAWA ON,uber,Transport,1273,2026-07-27
+  cineplex  ,cineplex,Entertainment,2097,2026-03-19
+TST*SHOPPERS  DRUG  MART,shoppers drug mart,Health,8380,2026-02-07
+SHOPPERS DRUG MART,shoppers drug mart,Health,2922,2026-02-07
+TST *mcdonalds MONTREAL ON,mcdonalds,Food,1471,2026-09-21
+SQ*lyft #2037 OTTAWA ON,lyft,Transport,1959,2026-02-05
+  LYFT  ,lyft,Transport,3951,2026-09-02
+starbucks,starbucks,Food,-623,2026-05-27
+PP*INdigO,indigo,Shopping,1875,2026-09-19
+PAYPAL  *tim  hortons,tim hortons,Food,1124,2026-04-05
+  bElL  ,bell,Bills,7584,2026-01-30
+uber #7377 MONTREAL ON,uber,Transport,2178,2026-08-06
+    ROGERS  VANCOUVER  ON    ,rogers,Bills,7524,2026-02-21
+  STARBUCKS #8980 MISSISSAUGA ON  ,starbucks,Food,1371,2026-04-11
+Spotify #0353,spotify,Entertainment,1662,2026-09-03
+  SQ *LyFt MISSISSAUGA ON  ,lyft,Transport,-1446,2026-08-11
+starbUCkS #4111,starbucks,Food,1129,2026-06-19
+no friLlS,no frills,Groceries,3502,2026-02-19
+netflix #3183 OTTAWA ON,netflix,Entertainment,2290,2026-06-22
+TST *mETro #7339 OTTAWA ON,metro,Groceries,14715,2026-08-31
+MCDONALDS CALGARY ON,mcdonalds,Food,1547,2026-01-27
+PAYPAL  *shoppers  drug  mart  #5263,shoppers drug mart,Health,1404,2026-03-08
+  PRESTO #4848  ,presto,Transport,480,2026-10-07
+Walmart,walmart,Shopping,10352,2026-05-18
+  SQ *lyft #7054  ,lyft,Transport,3403,2026-08-06
+TST *Uber #5683,uber,Transport,1475,2026-09-14
+PAYPAL *spotify,spotify,Entertainment,1455,2026-02-09
+TST*uber #4656,uber,Transport,2283,2026-07-05
+  PP*Mcdonalds #8786  ,mcdonalds,Food,864,2026-08-26
+UBER  EATS,uber eats,Food,3379,2026-05-19
+  NO FRILLS  ,no frills,Groceries,7291,2026-04-09
+amazon #8982 CALGARY ON,amazon,Shopping,24816,2026-02-09
+    loblaWS  OTTAWA  ON    ,loblaws,Groceries,12330,2026-08-24
+PP*REXALL #8880,rexall,Health,4175,2026-08-18
+reXall #3035,rexall,Health,1602,2026-10-08
+PP*presto #5883,presto,Transport,1751,2026-10-13
+SQ *Bell TORONTO ON,bell,Bills,12149,2026-01-15
+SQ*cineplex #1746 MISSISSAUGA ON,cineplex,Entertainment,3079,2026-09-02
+TST  *rexall  VANCOUVER  ON,rexall,Health,3716,2026-10-15
+  SQ*LYFT #5238  ,lyft,Transport,3528,2026-10-12
+PAYPAL *uber #9404,uber,Transport,2738,2026-09-08
+SQ*Loblaws #0348 OTTAWA ON,loblaws,Groceries,9352,2026-04-14
+TST *Uber #8325,uber,Transport,2699,2026-08-24
+TST*aMazON  #4916  MONTREAL  ON,amazon,Shopping,14212,2026-03-12
+ciNEPLex,cineplex,Entertainment,3215,2026-02-16
+TST*Bell OTTAWA ON,bell,Bills,7683,2026-02-05
+  SQ*rogers  ,rogers,Bills,12408,2026-10-17
+Spotify #8130,spotify,Entertainment,1437,2026-08-20
+metrO #7238 TORONTO ON,metro,Groceries,-6002,2026-06-06
+PP*LYFT  #4915,lyft,Transport,2770,2026-04-29
+PP*Bell #1619 CALGARY ON,bell,Bills,8733,2026-04-06
+PP*StArbucKS #7005,starbucks,Food,587,2026-02-24
+presto #2745,presto,Transport,1490,2026-08-04
+  TST *StARBUcks  ,starbucks,Food,1223,2026-02-21
+PP*LOBLAWS #1260 VANCOUVER ON,loblaws,Groceries,2474,2026-06-20
+TST *presto,presto,Transport,763,2026-08-26
+TST *PRESTO #6052,presto,Transport,1018,2026-03-06
+LOBLAWS VANCOUVER ON,loblaws,Groceries,4711,2026-06-22
+BELL #8991 VANCOUVER ON,bell,Bills,8565,2026-01-03
+  PP*metro #1463  ,metro,Groceries,7301,2026-03-02
+PAYPAL  *waLmart  #2256  MISSISSAUGA  ON,walmart,Shopping,18690,2026-05-22
+  LOBLAWS  ,loblaws,Groceries,16184,2026-08-31
+cineplex CALGARY ON,cineplex,Entertainment,4658,2026-07-08
+AMAZON MONTREAL ON,amazon,Shopping,8152,2026-07-25
+SQ  *cineplex  #8369  MONTREAL  ON,cineplex,Entertainment,1635,2026-03-16
+TST*INDIGO #9354 OTTAWA ON,indigo,Shopping,1557,2026-10-06
+  iNdiGO #2059 VANCOUVER ON  ,indigo,Shopping,6934,2026-10-15
+    TST*UBER  EATS  MONTREAL  ON    ,uber eats,Food,4597,2026-10-06
+  SQ *Tim Hortons  ,tim hortons,Food,643,2026-01-24
+  TST *ROGERS #0339  ,rogers,Bills,6032,2026-08-03
+PP*shoppers drug mart,shoppers drug mart,Health,8901,2026-06-21
+TST *Mcdonalds #7381,mcdonalds,Food,1420,2026-09-25
+  netflix VANCOUVER ON  ,netflix,Entertainment,2273,2026-10-13
+  PP*metro #4231  ,metro,Groceries,11918,2026-09-01
+    PP*bELl  #5746    ,bell,Bills,-4658,2026-08-10
+  PP*SHOPPERS DRUG MART #5731 MONTREAL ON  ,shoppers drug mart,Health,5453,2026-01-24
+MCDONALDS,mcdonalds,Food,1862,2026-05-01
+Presto #9729,presto,Transport,1219,2026-05-12
+  NETFLIX  ,netflix,Entertainment,1667,2026-01-07
+beLl #9325,bell,Bills,8871,2026-03-04
+SQ*waLmARt #1243,walmart,Shopping,13462,2026-07-27
+PAYPAL  *no  frills  #3041  VANCOUVER  ON,no frills,Groceries,7309,2026-04-22
+  TST*NO fRILls TORONTO ON  ,no frills,Groceries,9981,2026-07-15
+  PAYPAL *bell #5608 MONTREAL ON  ,bell,Bills,-11037,2026-06-04
+    TIM  HORTONS  TORONTO  ON    ,tim hortons,Food,1094,2026-06-17
+SQ *starbucks,starbucks,Food,1030,2026-01-17
+Loblaws #5806 MISSISSAUGA ON,loblaws,Groceries,16280,2026-02-24
+  TST *metro #5106  ,metro,Groceries,5202,2026-02-22
+  CiNePlex MONTREAL ON  ,cineplex,Entertainment,4904,2026-07-24
+tim hortons #2974,tim hortons,Food,360,2026-04-02
+PP*Rexall,rexall,Health,6368,2026-10-19
+uber TORONTO ON,uber,Transport,2938,2026-02-15
+Mcdonalds #8530 CALGARY ON,mcdonalds,Food,1412,2026-03-12
+uber #8251,uber,Transport,2230,2026-08-24
+Rogers #7756 OTTAWA ON,rogers,Bills,9061,2026-07-01
+SQ *Bell #9687,bell,Bills,10098,2026-05-16
+lyft,lyft,Transport,1010,2026-10-04
+TST *UBER,uber,Transport,2778,2026-08-31
+PAYPAL *shoppers drug mart #5163 TORONTO ON,shoppers drug mart,Health,5271,2026-08-14
+  Amazon #4088 MONTREAL ON  ,amazon,Shopping,11648,2026-07-29
+TST*Tim Hortons,tim hortons,Food,277,2026-05-10
+indigo  #0333  MISSISSAUGA  ON,indigo,Shopping,7605,2026-01-27
+SQ *rexall #2166,rexall,Health,837,2026-02-06
+Starbucks,starbucks,Food,1202,2026-09-13
+TST *Rogers #5380,rogers,Bills,8729,2026-01-12
+Loblaws,loblaws,Groceries,10363,2026-09-02
+    PAYPAL  *PRESTO    ,presto,Transport,1710,2026-09-29
+  TST *InDIGo #7572  ,indigo,Shopping,3748,2026-07-09
+shoppers drug mart #2909,shoppers drug mart,Health,4994,2026-01-28
+PP*WaLmArt,walmart,Shopping,-8878,2026-03-28
+PP*Bell,bell,Bills,8878,2026-09-08
+SQ*AMAZON  #5952,amazon,Shopping,2708,2026-05-28
+PP*Cineplex VANCOUVER ON,cineplex,Entertainment,3214,2026-05-13
+PAYPAL *Cineplex TORONTO ON,cineplex,Entertainment,2983,2026-06-17
+shoppers drug mart,shoppers drug mart,Health,3252,2026-06-16
+rogers #9736 CALGARY ON,rogers,Bills,7636,2026-05-06
+SQ  *shoppers  drug  mart  #8887,shoppers drug mart,Health,1158,2026-06-01
+rogERs,rogers,Bills,7008,2026-07-13
+TST*Rogers,rogers,Bills,7359,2026-10-16
+  NO FRILLS  ,no frills,Groceries,2151,2026-01-30
+    NO  FRILLS    ,no frills,Groceries,5048,2026-03-29
+INDIGO,indigo,Shopping,2757,2026-04-10
+PAYPAL *SPOTIFY MISSISSAUGA ON,spotify,Entertainment,1393,2026-04-05
+    TST*lyFt  VANCOUVER  ON    ,lyft,Transport,1997,2026-05-15
+  SQ*Cineplex #6761 VANCOUVER ON  ,cineplex,Entertainment,5183,2026-05-06
+SQ *lyfT,lyft,Transport,923,2026-08-14
+bell  OTTAWA  ON,bell,Bills,13959,2026-09-01
+TST*Presto VANCOUVER ON,presto,Transport,1682,2026-03-20
+SQ*no frills #2630 MONTREAL ON,no frills,Groceries,6079,2026-04-13
+SQ *BELL #7296,bell,Bills,12036,2026-10-18
+PP*Uber Eats #2305 TORONTO ON,uber eats,Food,4856,2026-10-27
+UBER EATS OTTAWA ON,uber eats,Food,4390,2026-08-27
+  rogers #8124  ,rogers,Bills,6074,2026-06-22
+SQ*PRESTO  OTTAWA  ON,presto,Transport,1479,2026-08-05
+TST  *aMaZOn  #9350  MISSISSAUGA  ON,amazon,Shopping,5346,2026-10-12
+uber eats #6321,uber eats,Food,3092,2026-07-17
+TST*Walmart  #1715,walmart,Shopping,9958,2026-04-01
+  LOBLAWS #6388  ,loblaws,Groceries,7194,2026-05-29
+SQ*uBEr  eAts  OTTAWA  ON,uber eats,Food,5438,2026-04-02
+  SQ *Mcdonalds MONTREAL ON  ,mcdonalds,Food,2198,2026-08-17
+TST*tim  hortons  #9339  MISSISSAUGA  ON,tim hortons,Food,280,2026-01-14
+  lyft #2774 CALGARY ON  ,lyft,Transport,3911,2026-08-30
+SQ*WalmArT,walmart,Shopping,18146,2026-06-04
+shoppers drug mart,shoppers drug mart,Health,6307,2026-10-12
+SQ  *Spotify  #2750,spotify,Entertainment,1486,2026-08-23
+wAlmart,walmart,Shopping,2428,2026-05-29
+TST*Uber Eats #9335,uber eats,Food,2994,2026-02-15
+TST *loblaws #0846,loblaws,Groceries,3496,2026-09-06
+MCDoNalDs,mcdonalds,Food,2396,2026-02-15
+  rogers #8541  ,rogers,Bills,12896,2026-10-26
+SQ*starbucks,starbucks,Food,796,2026-03-16
+TST *rexall,rexall,Health,6077,2026-07-26
+  TST *LOblaws #6061  ,loblaws,Groceries,10882,2026-04-11
+  LYFT  ,lyft,Transport,2194,2026-08-25
+  TST*TIM HORTONS #4090 OTTAWA ON  ,tim hortons,Food,968,2026-10-04
+TST*Tim Hortons #6891,tim hortons,Food,469,2026-10-02
+  TST *ubeR #7304  ,uber,Transport,2555,2026-03-22
+SQ*REXALL,rexall,Health,1642,2026-08-18
+SQ *mcdonalds,mcdonalds,Food,936,2026-08-15
+SPoTIFY CALGARY ON,spotify,Entertainment,1375,2026-05-28
+SQ *tiM HORtons CALGARY ON,tim hortons,Food,378,2026-06-07
+SPOTIFY MONTREAL ON,spotify,Entertainment,1248,2026-06-12
+TST *MCDONALDS #6390,mcdonalds,Food,1118,2026-09-21
+Tim  Hortons  #6416,tim hortons,Food,391,2026-07-10
+TST *BELL,bell,Bills,6390,2026-10-11
+  Uber Eats #9071  ,uber eats,Food,3071,2026-06-03
+SQ *CINEPLEX,cineplex,Entertainment,5844,2026-10-11
+netflix #8391,netflix,Entertainment,1749,2026-05-15
+  lyft CALGARY ON  ,lyft,Transport,1226,2026-03-02
+  SQ *LOBLAWS  ,loblaws,Groceries,14849,2026-01-03
+PP*Cineplex MISSISSAUGA ON,cineplex,Entertainment,1580,2026-06-19
+  LyFT  ,lyft,Transport,-1694,2026-04-09
+NETFLIX OTTAWA ON,netflix,Entertainment,1793,2026-08-07
+Mcdonalds #9674 MONTREAL ON,mcdonalds,Food,1305,2026-06-21
+TST *amazon #5622 VANCOUVER ON,amazon,Shopping,21369,2026-08-11
+  TST *Shoppers Drug Mart  ,shoppers drug mart,Health,2986,2026-07-03
+SPOTIFY #0610,spotify,Entertainment,1148,2026-08-10
+PP*cInEpLeX  OTTAWA  ON,cineplex,Entertainment,5391,2026-05-22
+SQ *CINEPLEX #6274 VANCOUVER ON,cineplex,Entertainment,4565,2026-07-03
+Tim Hortons,tim hortons,Food,1111,2026-02-12
+TST *loblaws #4073,loblaws,Groceries,13414,2026-04-07
+cineplex #2642,cineplex,Entertainment,3383,2026-10-24
+SQ *ROGERS OTTAWA ON,rogers,Bills,6054,2026-03-06
+TST*No Frills #8537 MONTREAL ON,no frills,Groceries,9116,2026-05-21
+PAYPAL *Amazon,amazon,Shopping,3399,2026-05-03
+AMAzon #0454 TORONTO ON,amazon,Shopping,14105,2026-10-22
+SQ *AMAZON OTTAWA ON,amazon,Shopping,15951,2026-09-17
+  netflix  ,netflix,Entertainment,1988,2026-01-19
+PAYPAL *LOBLAWS #1361 OTTAWA ON,loblaws,Groceries,12904,2026-05-12
+mcdonAlDs  #4663  MISSISSAUGA  ON,mcdonalds,Food,1554,2026-10-04
+TST *Uber CALGARY ON,uber,Transport,1080,2026-04-17
+SQ *UBER EATS,uber eats,Food,2823,2026-01-29
+CINEPLEX,cineplex,Entertainment,4984,2026-02-18
+METRO  MONTREAL  ON,metro,Groceries,5716,2026-07-25
+SQ*No frillS TORONTO ON,no frills,Groceries,4406,2026-06-03
+Amazon #5290 MISSISSAUGA ON,amazon,Shopping,3005,2026-05-12
+CINEPLEX  #5767  MONTREAL  ON,cineplex,Entertainment,2038,2026-06-14
+presto TORONTO ON,presto,Transport,1059,2026-03-22
+AmaZoN #1653 MONTREAL ON,amazon,Shopping,17158,2026-06-12
+PP*amazon,amazon,Shopping,9353,2026-02-05
+TIM HORTONS,tim hortons,Food,1160,2026-05-31
+PAYPAL *REXALL #9204,rexall,Health,3411,2026-02-02
+TST*cinEPLeX #8886 CALGARY ON,cineplex,Entertainment,1598,2026-01-26
+rExAll #4684,rexall,Health,3685,2026-01-01
+  UBER EATS  ,uber eats,Food,1952,2026-08-25
+CINEPLEX,cineplex,Entertainment,4574,2026-05-08
+    AMAZON  VANCOUVER  ON    ,amazon,Shopping,9338,2026-08-19
+PP*Cineplex  #4150  MONTREAL  ON,cineplex,Entertainment,1550,2026-04-13
+  TST *CINEPLEX #3061 OTTAWA ON  ,cineplex,Entertainment,5202,2026-01-24
+TST *uber #4008,uber,Transport,843,2026-10-02
+SQ *AMAZON #2676,amazon,Shopping,21510,2026-04-22
+PRESTO #3337,presto,Transport,675,2026-04-24
+SQ*METRO #5664,metro,Groceries,12947,2026-10-30
+TST*UBER  EATS  CALGARY  ON,uber eats,Food,2922,2026-04-01
+Bell #5667,bell,Bills,8526,2026-03-27
+  SQ *Spotify #1856  ,spotify,Entertainment,1204,2026-04-17
+metro  #0458,metro,Groceries,7010,2026-05-04
+SQ *Spotify #0135,spotify,Entertainment,1304,2026-09-12
+TST *preSTO #6747 CALGARY ON,presto,Transport,1865,2026-06-21
+  Uber MONTREAL ON  ,uber,Transport,1315,2026-10-02
+    SQ*Starbucks  CALGARY  ON    ,starbucks,Food,752,2026-07-24
+  TST *NEtfLiX #8188 MONTREAL ON  ,netflix,Entertainment,2107,2026-06-15
+SQ*AMAZON #7989,amazon,Shopping,17341,2026-07-12
+  TIM HORTONS #1181  ,tim hortons,Food,541,2026-07-01
+lyft #1601,lyft,Transport,3823,2026-05-14
+TST*MCDONALDS,mcdonalds,Food,1216,2026-04-14
+PP*presto,presto,Transport,1345,2026-05-05
+PP*amazon #5912,amazon,Shopping,-13928,2026-03-24
+PP*indigo CALGARY ON,indigo,Shopping,-7422,2026-10-18
+  PAYPAL *MCDONALDS #1943 MISSISSAUGA ON  ,mcdonalds,Food,2176,2026-06-16
+  TST *Bell #5412  ,bell,Bills,7151,2026-03-06
+NeTFlix #2888 MISSISSAUGA ON,netflix,Entertainment,1914,2026-07-29
+CInePlEX,cineplex,Entertainment,4683,2026-01-26
+TST*SHOPPERS DRUG MART,shoppers drug mart,Health,6145,2026-08-24
+PP*Amazon #3632,amazon,Shopping,17464,2026-06-13
+PP*INDIGO #7834 MONTREAL ON,indigo,Shopping,7747,2026-03-02
+lyft #9716,lyft,Transport,2241,2026-10-08
+  PP*no FRIllS #6348 OTTAWA ON  ,no frills,Groceries,4800,2026-08-25
+PrestO #8308,presto,Transport,1583,2026-06-29
+amazon  VANCOUVER  ON,amazon,Shopping,9132,2026-04-20
+SQ *AMaZoN TORONTO ON,amazon,Shopping,15327,2026-07-27
+SPOTIFY CALGARY ON,spotify,Entertainment,1179,2026-10-07
+SQ  *BELL,bell,Bills,9850,2026-09-08
+  bell #2652  ,bell,Bills,5919,2026-03-03
+TST *mcdonalds,mcdonalds,Food,1624,2026-05-26
+ShoPpErs druG Mart OTTAWA ON,shoppers drug mart,Health,4031,2026-01-26
+TST*UBER EATS TORONTO ON,uber eats,Food,3053,2026-09-08
+INDIGO,indigo,Shopping,5846,2026-10-24
+Shoppers Drug Mart #3941 CALGARY ON,shoppers drug mart,Health,4725,2026-01-17
+  lyft #4720  ,lyft,Transport,2755,2026-09-03
+SQ  *Shoppers  Drug  Mart,shoppers drug mart,Health,7556,2026-01-11
+TST*Indigo TORONTO ON,indigo,Shopping,1272,2026-09-26
+TST*ROgErS  #8800,rogers,Bills,8379,2026-01-16
+SQ*REXaLl #7131 CALGARY ON,rexall,Health,4890,2026-07-02
+PAYPAL *NO friLLS #1403,no frills,Groceries,4300,2026-04-14
+    PAYPAL  *NEtFlIx  MONTREAL  ON    ,netflix,Entertainment,1603,2026-06-19
+TST  *STARBUCKS  #4615  TORONTO  ON,starbucks,Food,1358,2026-02-10
+Rexall #2795,rexall,Health,4899,2026-07-29
+  SQ*loblaws  ,loblaws,Groceries,7127,2026-02-14
+presto #9008 OTTAWA ON,presto,Transport,1096,2026-04-02
+SQ *spOtifY CALGARY ON,spotify,Entertainment,1366,2026-05-27
+  ROGERS #6957 TORONTO ON  ,rogers,Bills,8011,2026-04-10
+  TST*Rexall  ,rexall,Health,1268,2026-10-09
+  PAYPAL *Cineplex #2256 MISSISSAUGA ON  ,cineplex,Entertainment,5510,2026-02-16
+PAYPAL *Uber Eats #5526 MISSISSAUGA ON,uber eats,Food,3778,2026-01-14
+  shoppers drug mart MONTREAL ON  ,shoppers drug mart,Health,1051,2026-07-17
+TST *Bell #9086 TORONTO ON,bell,Bills,-12735,2026-04-26
+    PAYPAL  *amazon  TORONTO  ON    ,amazon,Shopping,24712,2026-05-16
+No Frills TORONTO ON,no frills,Groceries,7015,2026-07-03
+loblaws #2494,loblaws,Groceries,2084,2026-07-18
+Walmart,walmart,Shopping,3656,2026-06-17
+TST *ROGERS #3323,rogers,Bills,11159,2026-01-09
+SQ*NO FRILLS,no frills,Groceries,3940,2026-10-15
+SQ*ROGERS #1459 TORONTO ON,rogers,Bills,8589,2026-10-09
+Lyft #8190 TORONTO ON,lyft,Transport,2125,2026-02-10
+  SQ *indigo  ,indigo,Shopping,5562,2026-03-21
+  PRESTO #4521  ,presto,Transport,437,2026-09-15
+MetrO #1831,metro,Groceries,8993,2026-09-16
+walmart,walmart,Shopping,13949,2026-10-20
+MCDOnaldS,mcdonalds,Food,-2055,2026-05-10
+  TST*nETfliX OTTAWA ON  ,netflix,Entertainment,1759,2026-04-24
+SQ*cineplex #7107,cineplex,Entertainment,3993,2026-05-14
+PP*uber eats,uber eats,Food,2879,2026-10-17
+tim hortons #9063 OTTAWA ON,tim hortons,Food,518,2026-05-09
+lOBlAwS #1809,loblaws,Groceries,4367,2026-07-23
+TST*Loblaws VANCOUVER ON,loblaws,Groceries,13645,2026-07-23
+  TST*Tim Hortons #3056  ,tim hortons,Food,1126,2026-07-17
+indigo,indigo,Shopping,4308,2026-05-26
+PP*loBlAws #4414 MISSISSAUGA ON,loblaws,Groceries,2760,2026-02-11
+TST  *StArBucKS,starbucks,Food,1007,2026-05-30
+STARBUCKS,starbucks,Food,-1405,2026-10-19
+  loblaws #7769 VANCOUVER ON  ,loblaws,Groceries,10943,2026-02-02
+No Frills #1023,no frills,Groceries,2337,2026-02-08
+SQ *BELL #0010,bell,Bills,12350,2026-04-01
+  No frILlS  ,no frills,Groceries,10862,2026-05-10
+  preStO #9822  ,presto,Transport,807,2026-08-11
+SQ *UBER #0431,uber,Transport,1204,2026-06-05
+TST*SPOTIFY #1630,spotify,Entertainment,1428,2026-02-16
+TST *Spotify,spotify,Entertainment,-1356,2026-10-14
+METRO,metro,Groceries,5840,2026-10-21
+INDIGO,indigo,Shopping,7718,2026-02-18
+  TST*nO frILLs  ,no frills,Groceries,4644,2026-08-26
+CINEPLEX  OTTAWA  ON,cineplex,Entertainment,2427,2026-10-27
+NetfLIx #8554,netflix,Entertainment,1804,2026-06-18
+Bell,bell,Bills,13485,2026-05-11
+indigo CALGARY ON,indigo,Shopping,7637,2026-01-29
+MCDONALDS #1517 MONTREAL ON,mcdonalds,Food,-1195,2026-06-01
+  PP*Indigo  ,indigo,Shopping,4612,2026-01-22
+SPOTIFY #7584 MONTREAL ON,spotify,Entertainment,1425,2026-06-21
+TST*presto,presto,Transport,726,2026-03-07
+PAYPAL *amazon,amazon,Shopping,1954,2026-02-07
+  TST*Lyft #9808 MISSISSAUGA ON  ,lyft,Transport,3829,2026-02-06
+  cineplex #0845  ,cineplex,Entertainment,3128,2026-02-09
+TST *ciNEPlex,cineplex,Entertainment,2946,2026-09-01
+TST *Metro #0339 TORONTO ON,metro,Groceries,10643,2026-08-25
+tim hortons #6041,tim hortons,Food,1181,2026-06-24
+  SQ*BELL  ,bell,Bills,7813,2026-05-21
+AMAZON,amazon,Shopping,4901,2026-09-29
+REXALL  #8956  MONTREAL  ON,rexall,Health,1690,2026-04-25
+PP*Uber  Eats  OTTAWA  ON,uber eats,Food,3868,2026-01-17
+SQ  *LOBLaws,loblaws,Groceries,5886,2026-10-29
+  Indigo #2769 TORONTO ON  ,indigo,Shopping,7849,2026-03-20
+TST*Uber EATS #5959,uber eats,Food,4470,2026-07-16
+  PAYPAL *Walmart  ,walmart,Shopping,15873,2026-03-03
+PAYPAL  *PRESTO  #0074,presto,Transport,434,2026-03-04
+TST *amazon,amazon,Shopping,22217,2026-03-11
+PP*PRESTO  #2951  MISSISSAUGA  ON,presto,Transport,1983,2026-06-30
+PAYPAL *UBER #5485,uber,Transport,891,2026-10-05
+  SQ*NeTfliX CALGARY ON  ,netflix,Entertainment,2269,2026-01-27
+INDIGO #9926,indigo,Shopping,-7568,2026-05-14
+  PAYPAL *AmAzon  ,amazon,Shopping,5416,2026-06-16
+PAYPAL *uBer #8984,uber,Transport,1917,2026-05-25
+SQ*AMAZON,amazon,Shopping,20801,2026-06-20
+  TST *rogErs #3669  ,rogers,Bills,8390,2026-01-12
+SQ*spotify TORONTO ON,spotify,Entertainment,1143,2026-01-25
+PAYPAL *Rogers VANCOUVER ON,rogers,Bills,5642,2026-04-20
+TST*Lyft #4246,lyft,Transport,2590,2026-04-03
+PAYPAL  *shoppers  drug  mart  #8740  MONTREAL  ON,shoppers drug mart,Health,4544,2026-04-28
+SQ*loblaws TORONTO ON,loblaws,Groceries,15769,2026-04-11
+  shoppers drug mart  ,shoppers drug mart,Health,2502,2026-08-19
+    TST  *no  frIlLS  #1115    ,no frills,Groceries,9804,2026-03-17
+Indigo #9843 VANCOUVER ON,indigo,Shopping,2344,2026-03-16
+mcdonalds #1810,mcdonalds,Food,1845,2026-03-21
+STARBUCKS #0743,starbucks,Food,1016,2026-09-23
+NO FRILLS,no frills,Groceries,1877,2026-04-25
+TST*METRO OTTAWA ON,metro,Groceries,12619,2026-01-23
+    PAYPAL  *cineplex    ,cineplex,Entertainment,4148,2026-05-31
+SQ *LYFT,lyft,Transport,3102,2026-05-09
+TST *Lyft #3168,lyft,Transport,2179,2026-04-25
+  TST*MCDONALDS OTTAWA ON  ,mcdonalds,Food,2029,2026-07-05
+PP*TIM HORTONS,tim hortons,Food,1076,2026-03-23
+Rexall #4434,rexall,Health,4109,2026-10-10
+PAYPAL *Indigo,indigo,Shopping,3931,2026-06-04
+UBER EATS #7467 TORONTO ON,uber eats,Food,1843,2026-08-01
+SPOTIFY,spotify,Entertainment,1214,2026-09-26
+loblaws #3632,loblaws,Groceries,11097,2026-04-27
+TST *bell VANCOUVER ON,bell,Bills,10383,2026-06-02
+Bell #0167 OTTAWA ON,bell,Bills,9413,2026-05-27
+PAYPAL *SHOPPERS DRUG MART #4208,shoppers drug mart,Health,2850,2026-07-13
+PAYPAL *CINEPLEX #9910,cineplex,Entertainment,4380,2026-06-22
+mEtro #3420 VANCOUVER ON,metro,Groceries,3363,2026-02-11
+AMAZON,amazon,Shopping,2403,2026-06-16
+SQ*presto  #4328,presto,Transport,1683,2026-08-16
+SQ *shoppers drug mart #3952 MONTREAL ON,shoppers drug mart,Health,8201,2026-03-21
+  SHOPPERS DRUG MART  ,shoppers drug mart,Health,8198,2026-04-21
+starbucks,starbucks,Food,758,2026-10-11
+PAYPAL *UBER,uber,Transport,2117,2026-06-15
+SPOTIFY #9910 MISSISSAUGA ON,spotify,Entertainment,1384,2026-03-20
+  metro  ,metro,Groceries,4423,2026-06-18
+BELL #3419,bell,Bills,4838,2026-03-03
+TST *Uber Eats MISSISSAUGA ON,uber eats,Food,2854,2026-05-04
+rOgers #4526 CALGARY ON,rogers,Bills,-5608,2026-05-03
+    WALMART    ,walmart,Shopping,17734,2026-10-01
+SQ*walmart  MONTREAL  ON,walmart,Shopping,18898,2026-07-03
+Uber #7991,uber,Transport,3382,2026-08-04
+  SQ*METRO  ,metro,Groceries,7639,2026-04-10
+  ROGERS  ,rogers,Bills,8166,2026-09-20
+rexall #6782,rexall,Health,5645,2026-04-18
+sTArbUCks  #6224  CALGARY  ON,starbucks,Food,1020,2026-06-24
+TIM HORTONS #7223 TORONTO ON,tim hortons,Food,329,2026-08-12
+  CINEPLEX MONTREAL ON  ,cineplex,Entertainment,2333,2026-06-24
+uber eats #5585 MISSISSAUGA ON,uber eats,Food,5448,2026-08-11
+    NETFLIX  #3243  MONTREAL  ON    ,netflix,Entertainment,1910,2026-06-03
+TST*amaZon #1622,amazon,Shopping,17505,2026-08-08
+  TST *tim hortons  ,tim hortons,Food,933,2026-10-21
+TST *Uber Eats #6504,uber eats,Food,3474,2026-09-16
+TST *Presto MISSISSAUGA ON,presto,Transport,1238,2026-06-04
+BELl #6470,bell,Bills,9586,2026-01-26
+  spotify #9695  ,spotify,Entertainment,1460,2026-08-08
+TST  *No  Frills,no frills,Groceries,9302,2026-10-12
+Spotify #5952,spotify,Entertainment,1303,2026-06-24
+Indigo,indigo,Shopping,4088,2026-03-17
+TST*No Frills MISSISSAUGA ON,no frills,Groceries,2110,2026-08-25
+InDiGO  TORONTO  ON,indigo,Shopping,1722,2026-09-24
+TST  *STARBUCKS,starbucks,Food,441,2026-05-20
+SQ  *SHOPPERS  DRUG  MART  #8643  TORONTO  ON,shoppers drug mart,Health,2526,2026-09-19
+Cineplex TORONTO ON,cineplex,Entertainment,2529,2026-04-29
+  SQ*UBER  ,uber,Transport,1208,2026-10-19
+Walmart #4319 TORONTO ON,walmart,Shopping,4504,2026-09-17
+SQ*Uber Eats #6668,uber eats,Food,2327,2026-04-11
+TST*NETFLIX #6357 CALGARY ON,netflix,Entertainment,2242,2026-05-05
+  bell #4566  ,bell,Bills,8337,2026-01-07
+PAYPAL *Starbucks,starbucks,Food,986,2026-06-24
+PP*NO FRILLS #3312,no frills,Groceries,2023,2026-03-13
+PAYPAL  *NEtflIX,netflix,Entertainment,2046,2026-01-20
+Walmart #4221 MONTREAL ON,walmart,Shopping,2208,2026-07-11
+SQ *Presto #3785,presto,Transport,1757,2026-09-22
+Rogers #5132 TORONTO ON,rogers,Bills,9871,2026-06-13
+SQ  *uber  MONTREAL  ON,uber,Transport,4238,2026-03-23
+  UbEr eats  ,uber eats,Food,5492,2026-04-29
+UBER #0051 MONTREAL ON,uber,Transport,2658,2026-03-14
+  TST*Starbucks #9217  ,starbucks,Food,715,2026-02-09
+REXALL,rexall,Health,1220,2026-03-08
+LYFT MONTREAL ON,lyft,Transport,3811,2026-08-22
+Tim  Hortons,tim hortons,Food,280,2026-09-16
+SQ*Netflix #0569,netflix,Entertainment,1817,2026-05-26
+cineplex  MONTREAL  ON,cineplex,Entertainment,5105,2026-10-05
+SQ *TIM HORTONS OTTAWA ON,tim hortons,Food,275,2026-04-01
+TST*SHOPPERS DRUG MART,shoppers drug mart,Health,6083,2026-10-31
+SQ*lyft #6212,lyft,Transport,2430,2026-04-07
+aMazoN #9983,amazon,Shopping,13765,2026-02-24
+    TST  *No  friLlS  #6682    ,no frills,Groceries,3371,2026-09-28
+amazon  #4619,amazon,Shopping,20070,2026-02-23
+  INDIGO #1918  ,indigo,Shopping,5692,2026-06-25
+SQ *AmAzOn #4805 OTTAWA ON,amazon,Shopping,11736,2026-10-19
+  amazon #4454  ,amazon,Shopping,3943,2026-03-01
+rOGers #7048,rogers,Bills,7770,2026-06-16
+  SQ*Uber #0788  ,uber,Transport,1935,2026-08-31
+  No Frills TORONTO ON  ,no frills,Groceries,9208,2026-09-05
+ROGERS,rogers,Bills,7694,2026-01-20
+PAYPAL *Amazon OTTAWA ON,amazon,Shopping,21903,2026-07-26
+SQ *shoppers drug mart VANCOUVER ON,shoppers drug mart,Health,5816,2026-09-19
+PAYPAL *Cineplex #5352 MISSISSAUGA ON,cineplex,Entertainment,4154,2026-03-12
+  TST*ROGERS #6887  ,rogers,Bills,11218,2026-03-22
+PAYPAL *mcdonalds VANCOUVER ON,mcdonalds,Food,914,2026-02-05
+  PAYPAL *bell #2326 MISSISSAUGA ON  ,bell,Bills,12984,2026-04-12
+Rexall,rexall,Health,4933,2026-06-16
+  TST *REXALL #1097 VANCOUVER ON  ,rexall,Health,5009,2026-08-10
+PAYPAL  *INDIGO  CALGARY  ON,indigo,Shopping,-2693,2026-04-09
+TST*Walmart TORONTO ON,walmart,Shopping,2740,2026-08-26
+shopPErs drug mART VANCOUVER ON,shoppers drug mart,Health,7948,2026-04-24
+Mcdonalds MISSISSAUGA ON,mcdonalds,Food,810,2026-06-10
+SpOTify  OTTAWA  ON,spotify,Entertainment,1272,2026-10-18
+  TST *SHOPPERS DRUG MART OTTAWA ON  ,shoppers drug mart,Health,2167,2026-01-03
+    LOBlaWs  #4114  OTTAWA  ON    ,loblaws,Groceries,8591,2026-03-19
+TST*Walmart #0784 TORONTO ON,walmart,Shopping,10292,2026-04-26
+Shoppers Drug Mart,shoppers drug mart,Health,2665,2026-03-01
+no frills #9757,no frills,Groceries,5402,2026-10-20
+walmart #3764,walmart,Shopping,7600,2026-03-04
+Loblaws  #3141  MONTREAL  ON,loblaws,Groceries,8720,2026-06-20
+STARBUCKS,starbucks,Food,1275,2026-02-04
+SQ  *LYFT  #3107,lyft,Transport,2901,2026-10-26
+netflix #0558 CALGARY ON,netflix,Entertainment,1993,2026-10-02
+  SQ*NETFLIX #1910  ,netflix,Entertainment,1607,2026-06-06
+starBUCkS,starbucks,Food,843,2026-07-28
+  SQ*Indigo  ,indigo,Shopping,2525,2026-03-23
+SQ*Netflix,netflix,Entertainment,1626,2026-07-18
+PP*INDIGO #6305,indigo,Shopping,4151,2026-06-04
+Loblaws  TORONTO  ON,loblaws,Groceries,10449,2026-01-11
+tim hortons OTTAWA ON,tim hortons,Food,896,2026-07-24
+lyft MISSISSAUGA ON,lyft,Transport,1655,2026-09-08
+Lyft,lyft,Transport,2183,2026-08-20
+  Metro #6659 CALGARY ON  ,metro,Groceries,9034,2026-09-04
+bell #5889 OTTAWA ON,bell,Bills,11509,2026-02-21
+TST*amazon,amazon,Shopping,-16068,2026-10-02
+  RexAll  ,rexall,Health,1551,2026-05-05
+TST*Walmart OTTAWA ON,walmart,Shopping,16638,2026-07-01
+  ROGERS  ,rogers,Bills,6464,2026-09-04
+SQ*LYFT VANCOUVER ON,lyft,Transport,2531,2026-06-10
+SQ*ROGERS,rogers,Bills,5655,2026-01-13
+TST *amazon #4439 TORONTO ON,amazon,Shopping,-13448,2026-10-04
+netflix #9792 CALGARY ON,netflix,Entertainment,2088,2026-08-19
+Walmart OTTAWA ON,walmart,Shopping,4341,2026-04-28
+  PP*iNDigO OTTAWA ON  ,indigo,Shopping,6446,2026-06-14
+sHOppeRS drug mArT,shoppers drug mart,Health,7801,2026-01-20
+rexaLL #0336 VANCOUVER ON,rexall,Health,-4646,2026-11-02
+SQ  *Lyft  #9135  TORONTO  ON,lyft,Transport,3654,2026-02-05
+  SQ *uber eats  ,uber eats,Food,4690,2026-01-09
+PAYPAL *Presto TORONTO ON,presto,Transport,1167,2026-08-15
+SQ*spotify #2554 MONTREAL ON,spotify,Entertainment,1381,2026-01-26
+Metro,metro,Groceries,8424,2026-08-19
+PP*lYft #7766,lyft,Transport,1608,2026-10-04
+Uber,uber,Transport,1720,2026-08-30
+Spotify,spotify,Entertainment,1520,2026-01-15
+    SQ*Tim  Hortons  OTTAWA  ON    ,tim hortons,Food,674,2026-07-07
+PAYPAL *NETFLIX OTTAWA ON,netflix,Entertainment,2159,2026-06-16
+Starbucks MISSISSAUGA ON,starbucks,Food,1411,2026-01-26
+shoppers drug mart #4051,shoppers drug mart,Health,6963,2026-09-30
+PP*spoTify #4070 VANCOUVER ON,spotify,Entertainment,1524,2026-06-21
+SHOPPERS DRUG MART,shoppers drug mart,Health,-3129,2026-07-29
+  TST *walmart  ,walmart,Shopping,17890,2026-03-23
+PAYPAL *STARBUCKS #8432,starbucks,Food,561,2026-07-09
+TST *Shoppers Drug Mart,shoppers drug mart,Health,6900,2026-07-26
