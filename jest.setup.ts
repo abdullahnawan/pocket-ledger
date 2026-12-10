@@ -8,3 +8,9 @@ jest.mock('expo-splash-screen', () => ({
   preventAutoHideAsync: jest.fn(() => Promise.resolve()),
   hideAsync: jest.fn(() => Promise.resolve()),
 }));
+
+jest.mock('react-native-plaid-link-sdk', () => ({
+  createPlaidLinkSession: jest.fn(async () => ({
+    open: jest.fn(async () => undefined),
+  })),
+}));

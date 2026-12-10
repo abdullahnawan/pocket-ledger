@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { usePlaidLink } from 'react-plaid-link';
 
+import type { PlaidItemMeta } from '@/features/plaid/plaidApi';
 import {
   useCreatePlaidLinkToken,
   useExchangePlaidPublicToken,
@@ -126,7 +127,7 @@ export function ConnectBankButton() {
       {linked.length > 0 ? (
         <>
           <View style={styles.list}>
-            {linked.map((item) => (
+            {linked.map((item: PlaidItemMeta) => (
               <Text key={item.id} style={styles.item}>
                 {item.institution_name ?? item.item_id} · {item.status}
                 {item.last_synced_at

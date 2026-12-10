@@ -42,6 +42,7 @@ expo-env.d.ts
 .kotlin/
 /ios
 /android
+supabase/.temp/
 
 # Signing credentials
 *.jks

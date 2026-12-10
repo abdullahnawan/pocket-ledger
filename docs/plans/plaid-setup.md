@@ -25,8 +25,17 @@
 - Edge Function `plaid-webhook` handles `SYNC_UPDATES_AVAILABLE` (JWT verified)
 - Link token create + `/item/webhook/update` point at the webhook URL
 
-## Not done yet (next slices)
-- Native Link via EAS development build (`react-native-plaid-link-sdk`)
+## Shipped: native Link (EAS development build)
+- `react-native-plaid-link-sdk` v13 + `expo-dev-client`
+- Native `ConnectBankButton` (Expo Go shows install instructions)
+- `eas.json` development profile; package/bundle id `com.pocketledger.app`
+- Link token create sends `android_package_name`
+
+### Build once on your machine
+1. `npm i -g eas-cli` then `eas login` and `eas init` (writes projectId into app.json)
+2. In Plaid Dashboard → API → Allowed Android package names / iOS bundle ids: add `com.pocketledger.app`
+3. `npm run eas:android:dev` (APK) or `npm run eas:ios:dev` (simulator)
+4. Install the build, start Metro with `npx expo start --dev-client`, open Banks → Connect
 
 ## Important limits
 - This is **not** an Apple Pay hook. Apple Pay purchases appear after the bank posts the card charge.

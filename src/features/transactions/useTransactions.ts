@@ -9,7 +9,7 @@ import {
   updateTransaction,
   type NewManualPurchase,
 } from '@/features/transactions/transactionsApi';
-import type { TransactionUpdate } from '@/types';
+import type { Transaction, TransactionUpdate } from '@/types';
 
 export const transactionsQueryKey = ['transactions'] as const;
 
@@ -17,7 +17,7 @@ export function useTransactions() {
   const { session, isLoading: authLoading } = useAuth();
   const userId = session?.user.id;
 
-  return useQuery({
+  return useQuery<Transaction[]>({
     queryKey: [...transactionsQueryKey, userId],
     queryFn: fetchTransactions,
     enabled: !authLoading && Boolean(userId),

@@ -31,10 +31,10 @@ export function PurchaseForm({ mode, initial }: PurchaseFormProps) {
   const [formError, setFormError] = useState<string | null>(null);
 
   const amountCents = digits === '' ? 0 : Number.parseInt(digits, 10);
-  const categories = useMemo(() => categoriesQuery.data ?? [], [categoriesQuery.data]);
+  const categories: Category[] = useMemo(() => categoriesQuery.data ?? [], [categoriesQuery.data]);
   const resolvedCategoryId = categoryId || (mode === 'create' ? (categories[0]?.id ?? '') : '');
   const selectedCategory = useMemo(
-    () => categories.find((c) => c.id === resolvedCategoryId) ?? null,
+    () => categories.find((c: Category) => c.id === resolvedCategoryId) ?? null,
     [categories, resolvedCategoryId],
   );
 

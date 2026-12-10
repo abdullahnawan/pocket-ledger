@@ -56,6 +56,9 @@ Deno.serve(async (req: Request) => {
     }
 
     const webhookUrl = `${supabaseUrl.replace(/\/$/, "")}/functions/v1/plaid-webhook`;
+    // Must match app.json android.package for Android OAuth institutions.
+    const androidPackageName =
+      Deno.env.get("PLAID_ANDROID_PACKAGE_NAME") ?? "com.pocketledger.app";
 
     const plaidRes = await fetch(`${plaidBaseUrl()}/link/token/create`, {
       method: "POST",
@@ -69,6 +72,7 @@ Deno.serve(async (req: Request) => {
         country_codes: ["CA"],
         language: "en",
         webhook: webhookUrl,
+        android_package_name: androidPackageName,
       }),
     });
 

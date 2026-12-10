@@ -6,6 +6,7 @@ import {
   exchangePlaidPublicToken,
   fetchPlaidItems,
   syncPlaidTransactions,
+  type PlaidItemMeta,
 } from '@/features/plaid/plaidApi';
 import { transactionsQueryKey } from '@/features/transactions/useTransactions';
 
@@ -15,7 +16,7 @@ export function usePlaidItems() {
   const { session, isLoading: authLoading } = useAuth();
   const userId = session?.user.id;
 
-  return useQuery({
+  return useQuery<PlaidItemMeta[]>({
     queryKey: [...plaidItemsQueryKey, userId],
     queryFn: fetchPlaidItems,
     enabled: !authLoading && Boolean(userId),

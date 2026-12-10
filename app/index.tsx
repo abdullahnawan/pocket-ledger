@@ -27,6 +27,7 @@ import { useTransactions } from '@/features/transactions/useTransactions';
 import { formatDisplayDate } from '@/lib/date';
 import { formatCentsCad } from '@/lib/money';
 import { fonts } from '@/theme/typography';
+import type { Category, Transaction } from '@/types';
 
 export default function Index() {
   const { session, isLoading, signOut } = useAuth();
@@ -64,15 +65,20 @@ export default function Index() {
     [transactionsQuery.data, categoriesQuery.data, monthKey],
   );
 
-  const categoryName = useMemo(
-    () => new Map((categoriesQuery.data ?? []).map((category) => [category.id, category.name])),
-    [categoriesQuery.data],
-  );
+  const categoryName = useMemo(() => {
+    const entries: [string, string][] = (categoriesQuery.data ?? []).map((category: Category) => [
+      category.id,
+      category.name,
+    ]);
+    return new Map<string, string>(entries);
+  }, [categoriesQuery.data]);
 
   const groups = useMemo(
     () =>
       groupTransactionsByDay(
-        (transactionsQuery.data ?? []).filter((tx) => tx.occurred_on.startsWith(`${monthKey}-`)),
+        (transactionsQuery.data ?? []).filter((tx: Transaction) =>
+          tx.occurred_on.startsWith(`${monthKey}-`),
+        ),
       ),
     [transactionsQuery.data, monthKey],
   );
