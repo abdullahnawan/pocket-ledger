@@ -22,6 +22,8 @@ ruff check .
 ruff format .
 # Regenerate committed synthetic CSV:
 python -m pocket_ml.synthetic
+# Regenerate TS/Python normalize parity fixture (from repo root ml/):
+python scripts/export_normalize_parity.py
 ```
 
 ## Layout
