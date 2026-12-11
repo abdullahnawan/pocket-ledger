@@ -1,6 +1,7 @@
 import { makeDedupeHash } from '@/features/transactions/dedupeHash';
 import type { ParsedImportRow } from '@/features/import/types';
 import { supabase } from '@/lib/supabase';
+import { normalizeMerchant } from '@/ml/normalize';
 import type { Import, TransactionInsert } from '@/types';
 
 export async function fetchImports(): Promise<Import[]> {
@@ -66,7 +67,7 @@ export async function confirmImport(input: ConfirmImportInput): Promise<ConfirmI
       occurred_on: row.occurredOn!,
       amount_cents: row.amountCents!,
       merchant_raw: row.merchantRaw,
-      merchant_clean: null,
+      merchant_clean: normalizeMerchant(row.merchantRaw) || null,
       category_id: input.categoryId ?? null,
       note: null,
       source: 'csv',

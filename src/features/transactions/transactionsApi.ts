@@ -1,5 +1,6 @@
 import { makeDedupeHash } from '@/features/transactions/dedupeHash';
 import { supabase } from '@/lib/supabase';
+import { normalizeMerchant } from '@/ml/normalize';
 import type { Transaction, TransactionInsert, TransactionUpdate } from '@/types';
 
 export type NewManualPurchase = {
@@ -41,12 +42,13 @@ export async function fetchTransaction(id: string): Promise<Transaction | null> 
 }
 
 export async function insertManualPurchase(input: NewManualPurchase): Promise<Transaction> {
+  const merchantRaw = input.merchantRaw.trim();
   const row: TransactionInsert = {
     user_id: input.userId,
     occurred_on: input.occurredOn,
     amount_cents: input.amountCents,
-    merchant_raw: input.merchantRaw.trim(),
-    merchant_clean: null,
+    merchant_raw: merchantRaw,
+    merchant_clean: normalizeMerchant(merchantRaw) || null,
     category_id: input.categoryId,
     note: input.note?.trim() || null,
     source: 'manual',
@@ -75,9 +77,14 @@ export async function updateTransaction(
   id: string,
   patch: TransactionUpdate,
 ): Promise<Transaction> {
+  const next: TransactionUpdate = { ...patch };
+  if (typeof next.merchant_raw === 'string') {
+    next.merchant_clean = normalizeMerchant(next.merchant_raw) || null;
+  }
+
   const { data, error } = await supabase
     .from('transactions')
-    .update(patch)
+    .update(next)
     .eq('id', id)
     .select('*')
     .single();

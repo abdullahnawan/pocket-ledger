@@ -60,6 +60,13 @@ describe('confirmImport', () => {
     });
     expect(first.insertedCount).toBe(1);
     expect(first.skippedCount).toBe(0);
+    expect(txInsert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        merchant_raw: 'TIM HORTONS',
+        merchant_clean: 'tim hortons',
+        source: 'csv',
+      }),
+    );
 
     // Reset import insert mock for second call
     importSingle.mockResolvedValue({ data: { ...importRow, id: 'imp-2' }, error: null });
