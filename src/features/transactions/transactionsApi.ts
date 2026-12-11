@@ -11,6 +11,9 @@ export type NewManualPurchase = {
   categoryId: string;
   note?: string;
   occurrenceIndex?: number;
+  modelSuggestedCategoryId?: string | null;
+  modelConfidence?: number | null;
+  categorySource?: 'user' | 'model' | 'rule';
 };
 
 export async function fetchTransactions(): Promise<Transaction[]> {
@@ -59,9 +62,9 @@ export async function insertManualPurchase(input: NewManualPurchase): Promise<Tr
       merchantRaw: input.merchantRaw,
       occurrenceIndex: input.occurrenceIndex ?? 0,
     }),
-    category_source: 'user',
-    model_suggested_category_id: null,
-    model_confidence: null,
+    category_source: input.categorySource ?? 'user',
+    model_suggested_category_id: input.modelSuggestedCategoryId ?? null,
+    model_confidence: input.modelConfidence ?? null,
   };
 
   const { data, error } = await supabase.from('transactions').insert(row).select('*').single();

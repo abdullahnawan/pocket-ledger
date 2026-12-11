@@ -12,6 +12,7 @@ import {
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { MonthSpendDonut } from '@/features/budgets/MonthSpendDonut';
+import { asOfIsoForMonth, dailySpendCentsForMonth } from '@/features/budgets/dailySpend';
 import {
   addMonths,
   formatMonthLabel,
@@ -26,6 +27,9 @@ import { groupTransactionsByDay } from '@/features/transactions/groupByDay';
 import { useTransactions } from '@/features/transactions/useTransactions';
 import { formatDisplayDate } from '@/lib/date';
 import { formatCentsCad } from '@/lib/money';
+import { flagAnomalies } from '@/ml/anomalies';
+import { dismissAnomaly, getDismissedAnomalyIds } from '@/ml/dismissedAnomalies';
+import { projectMonthEndSpend } from '@/ml/forecast';
 import { fonts } from '@/theme/typography';
 import type { Category, Transaction } from '@/types';
 
@@ -38,6 +42,7 @@ export default function Index() {
   const [monthKey, setMonthKey] = useState(() => monthKeyFromDate(new Date()));
   const [menuOpen, setMenuOpen] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [dismissedTick, setDismissedTick] = useState(0);
   const budgetsQuery = useBudgets(monthKey);
 
   const onRefresh = useCallback(async () => {
@@ -82,6 +87,30 @@ export default function Index() {
       ),
     [transactionsQuery.data, monthKey],
   );
+
+  const projection = useMemo(() => {
+    const daily = dailySpendCentsForMonth(transactionsQuery.data ?? [], monthKey);
+    if (Object.keys(daily).length === 0) return null;
+    const asOf = asOfIsoForMonth(monthKey, daily);
+    return projectMonthEndSpend(daily, asOf);
+  }, [transactionsQuery.data, monthKey]);
+
+  const anomalyById = useMemo(() => {
+    void dismissedTick;
+    const monthTx = (transactionsQuery.data ?? []).filter((tx: Transaction) =>
+      tx.occurred_on.startsWith(`${monthKey}-`),
+    );
+    const flags = flagAnomalies(
+      monthTx.map((tx: Transaction) => ({
+        id: tx.id,
+        categoryId: tx.category_id,
+        merchantClean: tx.merchant_clean ?? tx.merchant_raw,
+        amountCents: tx.amount_cents,
+      })),
+      { dismissedIds: getDismissedAnomalyIds() },
+    );
+    return new Map(flags.map((f) => [f.transactionId, f]));
+  }, [transactionsQuery.data, monthKey, dismissedTick]);
 
   if (isLoading) {
     return (
@@ -170,6 +199,15 @@ export default function Index() {
                     <Text style={styles.menuItemText}>Connect bank</Text>
                   </Pressable>
                 </Link>
+                <Link href={'/insights' as Href} asChild>
+                  <Pressable
+                    accessibilityRole="button"
+                    style={styles.menuItem}
+                    onPress={() => setMenuOpen(false)}
+                  >
+                    <Text style={styles.menuItemText}>Insights</Text>
+                  </Pressable>
+                </Link>
                 <Pressable
                   accessibilityRole="button"
                   style={styles.menuItem}
@@ -211,6 +249,14 @@ export default function Index() {
               <MonthSpendDonut summary={summary} budgets={budgetsQuery.data ?? []} />
             )}
 
+            {projection ? (
+              <View style={styles.projectionCard} testID="month-end-projection">
+                <Text style={styles.projectionLabel}>Projected month-end spend</Text>
+                <Text style={styles.projectionAmount}>{formatCentsCad(projection.cents)}</Text>
+                <Text style={styles.projectionHint}>{projection.explanation}</Text>
+              </View>
+            ) : null}
+
             <Link href={'/add' as Href} asChild>
               <Pressable accessibilityRole="button" style={styles.addButton}>
                 <Text style={styles.addButtonText}>Add purchase</Text>
@@ -239,21 +285,41 @@ export default function Index() {
               <Text style={styles.dayLabel}>{formatDisplayDate(group.occurredOn)}</Text>
               <Text style={styles.dayTotal}>{formatCentsCad(group.totalCents)}</Text>
             </View>
-            {group.items.map((tx) => (
-              <Link key={tx.id} href={`/transaction/${tx.id}` as Href} asChild>
-                <Pressable accessibilityRole="button" style={styles.row}>
-                  <View style={styles.rowMain}>
-                    <Text style={styles.merchant}>{tx.merchant_raw || 'Unknown'}</Text>
-                    <Text style={styles.meta}>
-                      {tx.category_id
-                        ? (categoryName.get(tx.category_id) ?? 'Category')
-                        : 'Uncategorized'}
-                    </Text>
-                  </View>
-                  <Text style={styles.amount}>{formatCentsCad(tx.amount_cents)}</Text>
-                </Pressable>
-              </Link>
-            ))}
+            {group.items.map((tx) => {
+              const flag = anomalyById.get(tx.id);
+              return (
+                <View key={tx.id}>
+                  <Link href={`/transaction/${tx.id}` as Href} asChild>
+                    <Pressable accessibilityRole="button" style={styles.row}>
+                      <View style={styles.rowMain}>
+                        <Text style={styles.merchant}>{tx.merchant_raw || 'Unknown'}</Text>
+                        <Text style={styles.meta}>
+                          {tx.category_id
+                            ? (categoryName.get(tx.category_id) ?? 'Category')
+                            : 'Uncategorized'}
+                          {flag ? ' · Unusual' : ''}
+                        </Text>
+                        {flag ? <Text style={styles.flagWhy}>{flag.explanation}</Text> : null}
+                      </View>
+                      <Text style={styles.amount}>{formatCentsCad(tx.amount_cents)}</Text>
+                    </Pressable>
+                  </Link>
+                  {flag ? (
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel="Dismiss unusual flag"
+                      onPress={() => {
+                        dismissAnomaly(tx.id);
+                        setDismissedTick((n) => n + 1);
+                      }}
+                      style={styles.dismissFlag}
+                    >
+                      <Text style={styles.dismissFlagText}>Dismiss flag</Text>
+                    </Pressable>
+                  ) : null}
+                </View>
+              );
+            })}
           </View>
         )}
       />
@@ -360,6 +426,30 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  projectionCard: {
+    backgroundColor: '#f8fafc',
+    borderRadius: 10,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#e2e8f0',
+    padding: 12,
+    gap: 4,
+  },
+  projectionLabel: {
+    fontFamily: fonts.bodySemi,
+    fontSize: 13,
+    color: '#475569',
+  },
+  projectionAmount: {
+    fontFamily: fonts.moneySemi,
+    fontSize: 22,
+    color: '#111111',
+  },
+  projectionHint: {
+    fontFamily: fonts.body,
+    fontSize: 12,
+    color: '#64748b',
+    lineHeight: 16,
+  },
   addButton: {
     backgroundColor: '#208AEF',
     borderRadius: 10,
@@ -432,6 +522,23 @@ const styles = StyleSheet.create({
     fontFamily: fonts.body,
     fontSize: 13,
     color: '#888888',
+  },
+  flagWhy: {
+    fontFamily: fonts.body,
+    fontSize: 12,
+    color: '#b45309',
+    marginTop: 2,
+  },
+  dismissFlag: {
+    alignSelf: 'flex-start',
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+    marginBottom: 4,
+  },
+  dismissFlagText: {
+    fontFamily: fonts.bodySemi,
+    fontSize: 12,
+    color: '#208AEF',
   },
   amount: {
     fontFamily: fonts.moneySemi,

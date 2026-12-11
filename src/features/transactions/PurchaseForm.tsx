@@ -7,6 +7,7 @@ import { useCategories } from '@/features/categories/useCategories';
 import { useCreatePurchase, useUpdatePurchase } from '@/features/transactions/useTransactions';
 import { todayLocalIsoDate } from '@/lib/date';
 import { formatCentsCad } from '@/lib/money';
+import { suggestCategoryForApp } from '@/ml/suggestCategoryForApp';
 import { fonts } from '@/theme/typography';
 import type { Category, Transaction } from '@/types';
 
@@ -28,11 +29,23 @@ export function PurchaseForm({ mode, initial }: PurchaseFormProps) {
   const [note, setNote] = useState(initial?.note ?? '');
   const [occurredOn, setOccurredOn] = useState(initial?.occurred_on ?? todayLocalIsoDate());
   const [categoryId, setCategoryId] = useState(initial?.category_id ?? '');
+  const [categoryTouched, setCategoryTouched] = useState(mode === 'edit');
   const [formError, setFormError] = useState<string | null>(null);
 
   const amountCents = digits === '' ? 0 : Number.parseInt(digits, 10);
   const categories: Category[] = useMemo(() => categoriesQuery.data ?? [], [categoriesQuery.data]);
-  const resolvedCategoryId = categoryId || (mode === 'create' ? (categories[0]?.id ?? '') : '');
+  const suggestion = useMemo(
+    () =>
+      merchant.trim() && amountCents > 0
+        ? suggestCategoryForApp(merchant, amountCents, categories)
+        : null,
+    [merchant, amountCents, categories],
+  );
+
+  const resolvedCategoryId =
+    mode === 'create' && !categoryTouched && suggestion?.categoryId
+      ? suggestion.categoryId
+      : categoryId || (mode === 'create' ? (categories[0]?.id ?? '') : '');
   const selectedCategory = useMemo(
     () => categories.find((c: Category) => c.id === resolvedCategoryId) ?? null,
     [categories, resolvedCategoryId],
@@ -76,6 +89,8 @@ export function PurchaseForm({ mode, initial }: PurchaseFormProps) {
 
     try {
       if (mode === 'create') {
+        const usedModel =
+          Boolean(suggestion?.categoryId) && suggestion?.categoryId === resolvedCategoryId;
         await createPurchase.mutateAsync({
           userId: session.user.id,
           occurredOn,
@@ -84,6 +99,9 @@ export function PurchaseForm({ mode, initial }: PurchaseFormProps) {
           categoryId: resolvedCategoryId,
           note,
           occurrenceIndex: uniqueOccurrenceIndex(),
+          modelSuggestedCategoryId: suggestion?.categoryId ?? null,
+          modelConfidence: suggestion?.confidence ?? null,
+          categorySource: usedModel ? 'model' : 'user',
         });
       } else if (initial) {
         await updatePurchase.mutateAsync({
@@ -95,6 +113,8 @@ export function PurchaseForm({ mode, initial }: PurchaseFormProps) {
             note: note.trim() || null,
             occurred_on: occurredOn,
             category_source: 'user',
+            model_suggested_category_id: suggestion?.categoryId ?? null,
+            model_confidence: suggestion?.confidence ?? null,
           },
         });
       }
@@ -136,6 +156,12 @@ export function PurchaseForm({ mode, initial }: PurchaseFormProps) {
         value={merchant}
       />
 
+      {suggestion?.categoryId ? (
+        <Text style={styles.suggestion} testID="category-suggestion">
+          Suggested: {suggestion.categoryName} ({Math.round(suggestion.confidence * 100)}%)
+        </Text>
+      ) : null}
+
       {categories.length === 0 ? (
         <Text accessibilityRole="alert" style={styles.error}>
           No categories yet.
@@ -147,7 +173,10 @@ export function PurchaseForm({ mode, initial }: PurchaseFormProps) {
               key={category.id}
               category={category}
               selected={selectedCategory?.id === category.id}
-              onPress={() => setCategoryId(category.id)}
+              onPress={() => {
+                setCategoryTouched(true);
+                setCategoryId(category.id);
+              }}
             />
           ))}
         </View>
@@ -288,6 +317,11 @@ const styles = StyleSheet.create({
     fontFamily: fonts.moneySemi,
     fontSize: 20,
     color: '#111111',
+  },
+  suggestion: {
+    fontFamily: fonts.body,
+    fontSize: 13,
+    color: '#208AEF',
   },
   input: {
     borderWidth: 1,
