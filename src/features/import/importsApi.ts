@@ -1,6 +1,8 @@
 import { makeDedupeHash } from '@/features/transactions/dedupeHash';
 import type { ParsedImportRow } from '@/features/import/types';
 import { supabase } from '@/lib/supabase';
+import { normalizeMerchant } from '@/ml/normalize';
+import { suggestCategoryForApp, type NamedCategory } from '@/ml/suggestCategoryForApp';
 import type { Import, TransactionInsert } from '@/types';
 
 export async function fetchImports(): Promise<Import[]> {
@@ -23,6 +25,8 @@ export type ConfirmImportInput = {
   rows: ParsedImportRow[];
   /** Optional default category for imported spend. */
   categoryId?: string | null;
+  /** Used to map model labels → category ids. */
+  categories?: NamedCategory[];
 };
 
 export type ConfirmImportResult = {
@@ -61,13 +65,18 @@ export async function confirmImport(input: ConfirmImportInput): Promise<ConfirmI
   let skippedCount = 0;
 
   for (const row of valid) {
+    const suggestion =
+      input.categories && input.categories.length > 0
+        ? suggestCategoryForApp(row.merchantRaw, row.amountCents!, input.categories)
+        : null;
+    const categoryId = suggestion?.categoryId ?? input.categoryId ?? null;
     const payload: TransactionInsert = {
       user_id: input.userId,
       occurred_on: row.occurredOn!,
       amount_cents: row.amountCents!,
       merchant_raw: row.merchantRaw,
-      merchant_clean: null,
-      category_id: input.categoryId ?? null,
+      merchant_clean: suggestion?.merchantClean || normalizeMerchant(row.merchantRaw) || null,
+      category_id: categoryId,
       note: null,
       source: 'csv',
       import_id: importRow.id,
@@ -77,9 +86,9 @@ export async function confirmImport(input: ConfirmImportInput): Promise<ConfirmI
         merchantRaw: row.merchantRaw,
         occurrenceIndex: row.occurrenceIndex,
       }),
-      category_source: 'user',
-      model_suggested_category_id: null,
-      model_confidence: null,
+      category_source: suggestion?.categoryId ? 'model' : 'user',
+      model_suggested_category_id: suggestion?.categoryId ?? null,
+      model_confidence: suggestion?.confidence ?? null,
     };
 
     const { error } = await supabase.from('transactions').insert(payload);

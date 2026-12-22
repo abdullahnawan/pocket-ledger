@@ -1,8 +1,7 @@
-import 'expo-sqlite/localStorage/install';
-
 import { createClient } from '@supabase/supabase-js';
 import { AppState } from 'react-native';
 
+import '@/lib/installLocalStorage';
 import type { Database } from '@/types/database';
 
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
@@ -14,7 +13,7 @@ if (!supabaseUrl || !supabaseKey) {
   );
 }
 
-// Persist sessions with Expo's SQLite-backed localStorage.
+// Persist sessions via localStorage (browser on web; SQLite polyfill on native).
 // See https://docs.expo.dev/guides/using-supabase/
 export const supabase = createClient<Database>(supabaseUrl, supabaseKey, {
   auth: {

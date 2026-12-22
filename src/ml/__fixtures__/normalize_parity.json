@@ -1,0 +1,322 @@
+[
+  {
+    "merchant_raw": "SQ *TIM HORTONS #1234 TORONTO ON",
+    "merchant_clean": "tim hortons"
+  },
+  {
+    "merchant_raw": "TST*STARBUCKS VANCOUVER ON",
+    "merchant_clean": "starbucks"
+  },
+  {
+    "merchant_raw": "TST *McDonalds #0088",
+    "merchant_clean": "mcdonalds"
+  },
+  {
+    "merchant_raw": "SQ*UBER EATS CALGARY ON",
+    "merchant_clean": "uber eats"
+  },
+  {
+    "merchant_raw": "PAYPAL *SPOTIFY",
+    "merchant_clean": "spotify"
+  },
+  {
+    "merchant_raw": "PP*NETFLIX",
+    "merchant_clean": "netflix"
+  },
+  {
+    "merchant_raw": "  Loblaws  #4521  Mississauga ON  ",
+    "merchant_clean": "loblaws"
+  },
+  {
+    "merchant_raw": "SHOPPERS DRUG MART #991 TORONTO ON",
+    "merchant_clean": "shoppers drug mart"
+  },
+  {
+    "merchant_raw": "Amazon.ca",
+    "merchant_clean": "amazon"
+  },
+  {
+    "merchant_raw": "AMAZON.CA #AB12CD",
+    "merchant_clean": "amazon"
+  },
+  {
+    "merchant_raw": "tim hortons",
+    "merchant_clean": "tim hortons"
+  },
+  {
+    "merchant_raw": "",
+    "merchant_clean": ""
+  },
+  {
+    "merchant_raw": "   ",
+    "merchant_clean": ""
+  },
+  {
+    "merchant_raw": "SQ *NO FRILLS #12 OTTAWA ON",
+    "merchant_clean": "no frills"
+  },
+  {
+    "merchant_raw": "TST*SHOPPERS DRUG MART",
+    "merchant_clean": "shoppers drug mart"
+  },
+  {
+    "merchant_raw": "  TST*Bell #5928  ",
+    "merchant_clean": "bell"
+  },
+  {
+    "merchant_raw": "PP*LYFT  #7658  MONTREAL  ON",
+    "merchant_clean": "lyft"
+  },
+  {
+    "merchant_raw": "  SQ *ShOppERS DRuG mARt #5345 MONTREAL ON  ",
+    "merchant_clean": "shoppers drug mart"
+  },
+  {
+    "merchant_raw": "    PRESTO  #3799    ",
+    "merchant_clean": "presto"
+  },
+  {
+    "merchant_raw": "  PP*ROGERS #8096 CALGARY ON  ",
+    "merchant_clean": "rogers"
+  },
+  {
+    "merchant_raw": "SQ*bell #1763",
+    "merchant_clean": "bell"
+  },
+  {
+    "merchant_raw": "PAYPAL *INDIGO CALGARY ON",
+    "merchant_clean": "indigo"
+  },
+  {
+    "merchant_raw": "SQ *UBER OTTAWA ON",
+    "merchant_clean": "uber"
+  },
+  {
+    "merchant_raw": "  cineplex  ",
+    "merchant_clean": "cineplex"
+  },
+  {
+    "merchant_raw": "TST*SHOPPERS  DRUG  MART",
+    "merchant_clean": "shoppers drug mart"
+  },
+  {
+    "merchant_raw": "SHOPPERS DRUG MART",
+    "merchant_clean": "shoppers drug mart"
+  },
+  {
+    "merchant_raw": "TST *mcdonalds MONTREAL ON",
+    "merchant_clean": "mcdonalds"
+  },
+  {
+    "merchant_raw": "SQ*lyft #2037 OTTAWA ON",
+    "merchant_clean": "lyft"
+  },
+  {
+    "merchant_raw": "  LYFT  ",
+    "merchant_clean": "lyft"
+  },
+  {
+    "merchant_raw": "starbucks",
+    "merchant_clean": "starbucks"
+  },
+  {
+    "merchant_raw": "PP*INdigO",
+    "merchant_clean": "indigo"
+  },
+  {
+    "merchant_raw": "PAYPAL  *tim  hortons",
+    "merchant_clean": "tim hortons"
+  },
+  {
+    "merchant_raw": "  bElL  ",
+    "merchant_clean": "bell"
+  },
+  {
+    "merchant_raw": "uber #7377 MONTREAL ON",
+    "merchant_clean": "uber"
+  },
+  {
+    "merchant_raw": "    ROGERS  VANCOUVER  ON    ",
+    "merchant_clean": "rogers"
+  },
+  {
+    "merchant_raw": "  STARBUCKS #8980 MISSISSAUGA ON  ",
+    "merchant_clean": "starbucks"
+  },
+  {
+    "merchant_raw": "Spotify #0353",
+    "merchant_clean": "spotify"
+  },
+  {
+    "merchant_raw": "  SQ *LyFt MISSISSAUGA ON  ",
+    "merchant_clean": "lyft"
+  },
+  {
+    "merchant_raw": "starbUCkS #4111",
+    "merchant_clean": "starbucks"
+  },
+  {
+    "merchant_raw": "no friLlS",
+    "merchant_clean": "no frills"
+  },
+  {
+    "merchant_raw": "netflix #3183 OTTAWA ON",
+    "merchant_clean": "netflix"
+  },
+  {
+    "merchant_raw": "TST *mETro #7339 OTTAWA ON",
+    "merchant_clean": "metro"
+  },
+  {
+    "merchant_raw": "MCDONALDS CALGARY ON",
+    "merchant_clean": "mcdonalds"
+  },
+  {
+    "merchant_raw": "PAYPAL  *shoppers  drug  mart  #5263",
+    "merchant_clean": "shoppers drug mart"
+  },
+  {
+    "merchant_raw": "  PRESTO #4848  ",
+    "merchant_clean": "presto"
+  },
+  {
+    "merchant_raw": "Walmart",
+    "merchant_clean": "walmart"
+  },
+  {
+    "merchant_raw": "  SQ *lyft #7054  ",
+    "merchant_clean": "lyft"
+  },
+  {
+    "merchant_raw": "TST *Uber #5683",
+    "merchant_clean": "uber"
+  },
+  {
+    "merchant_raw": "PAYPAL *spotify",
+    "merchant_clean": "spotify"
+  },
+  {
+    "merchant_raw": "TST*uber #4656",
+    "merchant_clean": "uber"
+  },
+  {
+    "merchant_raw": "  PP*Mcdonalds #8786  ",
+    "merchant_clean": "mcdonalds"
+  },
+  {
+    "merchant_raw": "UBER  EATS",
+    "merchant_clean": "uber eats"
+  },
+  {
+    "merchant_raw": "  NO FRILLS  ",
+    "merchant_clean": "no frills"
+  },
+  {
+    "merchant_raw": "amazon #8982 CALGARY ON",
+    "merchant_clean": "amazon"
+  },
+  {
+    "merchant_raw": "    loblaWS  OTTAWA  ON    ",
+    "merchant_clean": "loblaws"
+  },
+  {
+    "merchant_raw": "PP*REXALL #8880",
+    "merchant_clean": "rexall"
+  },
+  {
+    "merchant_raw": "reXall #3035",
+    "merchant_clean": "rexall"
+  },
+  {
+    "merchant_raw": "PP*presto #5883",
+    "merchant_clean": "presto"
+  },
+  {
+    "merchant_raw": "SQ *Bell TORONTO ON",
+    "merchant_clean": "bell"
+  },
+  {
+    "merchant_raw": "SQ*cineplex #1746 MISSISSAUGA ON",
+    "merchant_clean": "cineplex"
+  },
+  {
+    "merchant_raw": "TST  *rexall  VANCOUVER  ON",
+    "merchant_clean": "rexall"
+  },
+  {
+    "merchant_raw": "  SQ*LYFT #5238  ",
+    "merchant_clean": "lyft"
+  },
+  {
+    "merchant_raw": "PAYPAL *uber #9404",
+    "merchant_clean": "uber"
+  },
+  {
+    "merchant_raw": "SQ*Loblaws #0348 OTTAWA ON",
+    "merchant_clean": "loblaws"
+  },
+  {
+    "merchant_raw": "TST *Uber #8325",
+    "merchant_clean": "uber"
+  },
+  {
+    "merchant_raw": "TST*aMazON  #4916  MONTREAL  ON",
+    "merchant_clean": "amazon"
+  },
+  {
+    "merchant_raw": "ciNEPLex",
+    "merchant_clean": "cineplex"
+  },
+  {
+    "merchant_raw": "TST*Bell OTTAWA ON",
+    "merchant_clean": "bell"
+  },
+  {
+    "merchant_raw": "  SQ*rogers  ",
+    "merchant_clean": "rogers"
+  },
+  {
+    "merchant_raw": "Spotify #8130",
+    "merchant_clean": "spotify"
+  },
+  {
+    "merchant_raw": "metrO #7238 TORONTO ON",
+    "merchant_clean": "metro"
+  },
+  {
+    "merchant_raw": "PP*LYFT  #4915",
+    "merchant_clean": "lyft"
+  },
+  {
+    "merchant_raw": "PP*Bell #1619 CALGARY ON",
+    "merchant_clean": "bell"
+  },
+  {
+    "merchant_raw": "PP*StArbucKS #7005",
+    "merchant_clean": "starbucks"
+  },
+  {
+    "merchant_raw": "presto #2745",
+    "merchant_clean": "presto"
+  },
+  {
+    "merchant_raw": "  TST *StARBUcks  ",
+    "merchant_clean": "starbucks"
+  },
+  {
+    "merchant_raw": "PP*LOBLAWS #1260 VANCOUVER ON",
+    "merchant_clean": "loblaws"
+  },
+  {
+    "merchant_raw": "TST *presto",
+    "merchant_clean": "presto"
+  },
+  {
+    "merchant_raw": "TST *PRESTO #6052",
+    "merchant_clean": "presto"
+  },
+  {
+    "merchant_raw": "LOBLAWS VANCOUVER ON",
+    "merchant_clean": "loblaws"
+  }
+]

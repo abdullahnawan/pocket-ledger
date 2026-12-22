@@ -22,9 +22,12 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+ml/.venv/
 .pytest_cache/
 .ruff_cache/
 .ipynb_checkpoints/
+*.egg-info/
+ml/**/*.egg-info/
 
 # Private data
 ml/data/raw/
@@ -42,6 +45,7 @@ expo-env.d.ts
 .kotlin/
 /ios
 /android
+supabase/.temp/
 
 # Signing credentials
 *.jks

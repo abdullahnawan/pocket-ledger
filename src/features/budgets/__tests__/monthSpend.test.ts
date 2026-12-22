@@ -17,6 +17,7 @@ function tx(
     note: null,
     source: 'manual',
     import_id: null,
+    plaid_transaction_id: null,
     dedupe_hash: partial.id,
     category_source: 'user',
     model_suggested_category_id: null,

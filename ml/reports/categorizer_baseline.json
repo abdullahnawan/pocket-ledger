@@ -1,0 +1,127 @@
+{
+  "model": "baseline_keyword_history",
+  "evaluated_at": "2026-12-11T00:27:26.400409+00:00",
+  "dataset": {
+    "path": "ml/data/synthetic/labeled_transactions.csv",
+    "n_total": 500,
+    "n_train": 375,
+    "n_test": 125,
+    "seed": 42,
+    "test_ratio": 0.25,
+    "label_distribution_test": {
+      "Food": 24,
+      "Shopping": 22,
+      "Entertainment": 21,
+      "Health": 12,
+      "Bills": 14,
+      "Transport": 20,
+      "Groceries": 12
+    }
+  },
+  "metrics": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "per_class": {
+      "Bills": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 14.0
+      },
+      "Entertainment": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 21.0
+      },
+      "Food": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 24.0
+      },
+      "Groceries": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 12.0
+      },
+      "Health": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 12.0
+      },
+      "Shopping": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 22.0
+      },
+      "Transport": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 20.0
+      }
+    }
+  },
+  "confusion": {
+    "Bills": {
+      "Bills": 14,
+      "Entertainment": 0,
+      "Food": 0,
+      "Groceries": 0,
+      "Health": 0,
+      "Shopping": 0,
+      "Transport": 0
+    },
+    "Entertainment": {
+      "Bills": 0,
+      "Entertainment": 21,
+      "Food": 0,
+      "Groceries": 0,
+      "Health": 0,
+      "Shopping": 0,
+      "Transport": 0
+    },
+    "Food": {
+      "Bills": 0,
+      "Entertainment": 0,
+      "Food": 24,
+      "Groceries": 0,
+      "Health": 0,
+      "Shopping": 0,
+      "Transport": 0
+    },
+    "Groceries": {
+      "Bills": 0,
+      "Entertainment": 0,
+      "Food": 0,
+      "Groceries": 12,
+      "Health": 0,
+      "Shopping": 0,
+      "Transport": 0
+    },
+    "Health": {
+      "Bills": 0,
+      "Entertainment": 0,
+      "Food": 0,
+      "Groceries": 0,
+      "Health": 12,
+      "Shopping": 0,
+      "Transport": 0
+    },
+    "Shopping": {
+      "Bills": 0,
+      "Entertainment": 0,
+      "Food": 0,
+      "Groceries": 0,
+      "Health": 0,
+      "Shopping": 22,
+      "Transport": 0
+    },
+    "Transport": {
+      "Bills": 0,
+      "Entertainment": 0,
+      "Food": 0,
+      "Groceries": 0,
+      "Health": 0,
+      "Shopping": 0,
+      "Transport": 20
+    }
+  }
+}

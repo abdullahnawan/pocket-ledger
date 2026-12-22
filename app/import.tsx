@@ -11,6 +11,7 @@ import { BANK_PRESETS } from '@/features/import/presets';
 import type { BankId, ColumnMapper, ParseCsvResult } from '@/features/import/types';
 import { useConfirmImport } from '@/features/import/useImports';
 import { formatCentsCad } from '@/lib/money';
+import { suggestCategoryForApp } from '@/ml/suggestCategoryForApp';
 import { fonts } from '@/theme/typography';
 
 export default function ImportScreen() {
@@ -27,6 +28,14 @@ export default function ImportScreen() {
   const [busy, setBusy] = useState(false);
 
   const defaultCategoryId = categoriesQuery.data?.[0]?.id ?? null;
+  const namedCategories = useMemo(
+    () =>
+      (categoriesQuery.data ?? []).map((c: { id: string; name: string }) => ({
+        id: c.id,
+        name: c.name,
+      })),
+    [categoriesQuery.data],
+  );
 
   const parsed: ParseCsvResult | null = useMemo(() => {
     if (!csvText) {
@@ -92,6 +101,7 @@ export default function ImportScreen() {
         fileName,
         rows: parsed.validRows,
         categoryId: defaultCategoryId,
+        categories: namedCategories,
       });
       setResultSummary(
         `${outcome.insertedCount} added, ${outcome.skippedCount} duplicates skipped.`,
@@ -217,20 +227,29 @@ export default function ImportScreen() {
             keyExtractor={(item) => String(item.rowNumber)}
             contentContainerStyle={styles.list}
             ListHeaderComponent={<Text style={styles.section}>Preview</Text>}
-            renderItem={({ item }) => (
-              <View style={[styles.row, item.errors.length ? styles.rowBad : null]}>
-                <Text style={styles.rowMain}>
-                  #{item.rowNumber} {item.merchantRaw || '(no merchant)'}
-                </Text>
-                <Text style={styles.rowMeta}>
-                  {item.occurredOn ?? '—'} ·{' '}
-                  {item.amountCents === null ? '—' : formatCentsCad(item.amountCents)}
-                </Text>
-                {item.errors.length ? (
-                  <Text style={styles.rowError}>{item.errors.join(', ')}</Text>
-                ) : null}
-              </View>
-            )}
+            renderItem={({ item }) => {
+              const suggestion =
+                item.errors.length === 0 && item.amountCents !== null
+                  ? suggestCategoryForApp(item.merchantRaw, item.amountCents, namedCategories)
+                  : null;
+              return (
+                <View style={[styles.row, item.errors.length ? styles.rowBad : null]}>
+                  <Text style={styles.rowMain}>
+                    #{item.rowNumber} {item.merchantRaw || '(no merchant)'}
+                  </Text>
+                  <Text style={styles.rowMeta}>
+                    {item.occurredOn ?? '—'} ·{' '}
+                    {item.amountCents === null ? '—' : formatCentsCad(item.amountCents)}
+                    {suggestion?.categoryId
+                      ? ` · ${suggestion.categoryName} (${Math.round(suggestion.confidence * 100)}%)`
+                      : ''}
+                  </Text>
+                  {item.errors.length ? (
+                    <Text style={styles.rowError}>{item.errors.join(', ')}</Text>
+                  ) : null}
+                </View>
+              );
+            }}
           />
         </>
       ) : null}

@@ -120,6 +120,49 @@ export type Database = {
         }
         Relationships: []
       }
+      plaid_items: {
+        Row: {
+          access_token: string
+          created_at: string
+          id: string
+          institution_id: string | null
+          institution_name: string | null
+          item_id: string
+          last_synced_at: string | null
+          status: string
+          sync_cursor: string | null
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_token: string
+          created_at?: string
+          id?: string
+          institution_id?: string | null
+          institution_name?: string | null
+          item_id: string
+          last_synced_at?: string | null
+          status?: string
+          sync_cursor?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          access_token?: string
+          created_at?: string
+          id?: string
+          institution_id?: string | null
+          institution_name?: string | null
+          item_id?: string
+          last_synced_at?: string | null
+          status?: string
+          sync_cursor?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       transactions: {
         Row: {
           amount_cents: number
@@ -135,6 +178,7 @@ export type Database = {
           model_suggested_category_id: string | null
           note: string | null
           occurred_on: string
+          plaid_transaction_id: string | null
           source: string
           user_id: string
         }
@@ -153,6 +197,7 @@ export type Database = {
           model_suggested_category_id?: string | null
           note?: string | null
           occurred_on: string
+          plaid_transaction_id?: string | null
           source: string
           user_id: string
         }
@@ -170,6 +215,7 @@ export type Database = {
           model_suggested_category_id?: string | null
           note?: string | null
           occurred_on?: string
+          plaid_transaction_id?: string | null
           source?: string
           user_id?: string
         }

@@ -7,6 +7,7 @@ import {
   fetchCategories,
   updateCategory,
 } from '@/features/categories/categoriesApi';
+import type { Category } from '@/types';
 
 export const categoriesQueryKey = ['categories'] as const;
 
@@ -14,7 +15,7 @@ export function useCategories() {
   const { session, isLoading: authLoading } = useAuth();
   const userId = session?.user.id;
 
-  return useQuery({
+  return useQuery<Category[]>({
     queryKey: [...categoriesQueryKey, userId],
     queryFn: fetchCategories,
     // RLS returns [] when there is no JWT — wait until the session exists.
