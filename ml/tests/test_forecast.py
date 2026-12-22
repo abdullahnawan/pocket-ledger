@@ -20,6 +20,7 @@ def test_exponential_smoothing_runs():
 
 
 def test_dow_aware_runs():
-    daily = {date(2026, 3, d): 800 if date(2026, 3, d).weekday() < 5 else 1500 for d in range(1, 20)}
+    days = (date(2026, 3, d) for d in range(1, 20))
+    daily = {day: 800 if day.weekday() < 5 else 1500 for day in days}
     value = day_of_week_aware_project(daily, year=2026, month=3, as_of=date(2026, 3, 19))
     assert value > 0
