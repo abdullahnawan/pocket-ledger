@@ -1,5 +1,6 @@
 import { todayLocalIsoDate } from '@/lib/date';
-import type { Transaction } from '@/types';
+import { projectMonthEndSpend, type MonthEndProjection } from '@/ml/forecast';
+import type { Category, Transaction } from '@/types';
 
 /** Sum positive spend cents per occurred_on day for a YYYY-MM month. */
 export function dailySpendCentsForMonth(
@@ -28,4 +29,24 @@ export function asOfIsoForMonth(monthKey: string, daily: Record<string, number>)
   const [y, m] = monthKey.split('-').map(Number);
   const last = new Date(y, m, 0).getDate();
   return `${monthKey}-${String(last).padStart(2, '0')}`;
+}
+
+/** Month-end projection for the screens; null until there is enough history. */
+export function projectionForMonth(
+  transactions: Transaction[],
+  categories: Category[],
+  monthKey: string,
+): MonthEndProjection | null {
+  const names = new Map(categories.map((c) => [c.id, c.name]));
+  const asOf = asOfIsoForMonth(monthKey, dailySpendCentsForMonth(transactions, monthKey));
+  return projectMonthEndSpend(
+    transactions.map((tx) => ({
+      occurredOn: tx.occurred_on,
+      amountCents: tx.amount_cents,
+      merchantClean: tx.merchant_clean ?? tx.merchant_raw,
+      categoryName: tx.category_id ? names.get(tx.category_id) : null,
+    })),
+    asOf,
+    monthKey,
+  );
 }

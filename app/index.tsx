@@ -12,7 +12,7 @@ import {
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { MonthSpendDonut } from '@/features/budgets/MonthSpendDonut';
-import { asOfIsoForMonth, dailySpendCentsForMonth } from '@/features/budgets/dailySpend';
+import { projectionForMonth } from '@/features/budgets/dailySpend';
 import {
   addMonths,
   formatMonthLabel,
@@ -29,7 +29,6 @@ import { formatDisplayDate } from '@/lib/date';
 import { formatCentsCad } from '@/lib/money';
 import { flagAnomalies } from '@/ml/anomalies';
 import { dismissAnomaly, getDismissedAnomalyIds } from '@/ml/dismissedAnomalies';
-import { projectMonthEndSpend } from '@/ml/forecast';
 import { fonts } from '@/theme/typography';
 import type { Category, Transaction } from '@/types';
 
@@ -88,12 +87,10 @@ export default function Index() {
     [transactionsQuery.data, monthKey],
   );
 
-  const projection = useMemo(() => {
-    const daily = dailySpendCentsForMonth(transactionsQuery.data ?? [], monthKey);
-    if (Object.keys(daily).length === 0) return null;
-    const asOf = asOfIsoForMonth(monthKey, daily);
-    return projectMonthEndSpend(daily, asOf);
-  }, [transactionsQuery.data, monthKey]);
+  const projection = useMemo(
+    () => projectionForMonth(transactionsQuery.data ?? [], categoriesQuery.data ?? [], monthKey),
+    [transactionsQuery.data, categoriesQuery.data, monthKey],
+  );
 
   const anomalyById = useMemo(() => {
     void dismissedTick;
@@ -104,13 +101,14 @@ export default function Index() {
       monthTx.map((tx: Transaction) => ({
         id: tx.id,
         categoryId: tx.category_id,
+        categoryName: tx.category_id ? categoryName.get(tx.category_id) : null,
         merchantClean: tx.merchant_clean ?? tx.merchant_raw,
         amountCents: tx.amount_cents,
       })),
       { dismissedIds: getDismissedAnomalyIds() },
     );
     return new Map(flags.map((f) => [f.transactionId, f]));
-  }, [transactionsQuery.data, monthKey, dismissedTick]);
+  }, [transactionsQuery.data, categoryName, monthKey, dismissedTick]);
 
   if (isLoading) {
     return (

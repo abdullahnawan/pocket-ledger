@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useAuth } from '@/features/auth/AuthProvider';
-import { asOfIsoForMonth, dailySpendCentsForMonth } from '@/features/budgets/dailySpend';
+import { projectionForMonth } from '@/features/budgets/dailySpend';
 import {
   formatMonthLabel,
   monthKeyFromDate,
@@ -12,7 +12,6 @@ import {
 import { useBudgets } from '@/features/budgets/useBudgets';
 import { useCategories } from '@/features/categories/useCategories';
 import { useTransactions } from '@/features/transactions/useTransactions';
-import { projectMonthEndSpend } from '@/ml/forecast';
 import { generateInsights } from '@/ml/insights';
 import { fonts } from '@/theme/typography';
 import type { Budget } from '@/types';
@@ -30,11 +29,11 @@ export default function InsightsScreen() {
       categoriesQuery.data ?? [],
       monthKey,
     );
-    const daily = dailySpendCentsForMonth(transactionsQuery.data ?? [], monthKey);
-    const projection =
-      Object.keys(daily).length > 0
-        ? projectMonthEndSpend(daily, asOfIsoForMonth(monthKey, daily)).cents
-        : null;
+    const projection = projectionForMonth(
+      transactionsQuery.data ?? [],
+      categoriesQuery.data ?? [],
+      monthKey,
+    );
     const budgetTotal = (budgetsQuery.data ?? []).reduce(
       (sum: number, b: Budget) => sum + b.limit_cents,
       0,
@@ -46,7 +45,7 @@ export default function InsightsScreen() {
         categoryName: s.name,
         cents: s.amountCents,
       })),
-      projectedCents: projection,
+      projectedCents: projection?.cents ?? null,
       budgetTotalCents: budgetTotal > 0 ? budgetTotal : null,
     });
   }, [transactionsQuery.data, categoriesQuery.data, budgetsQuery.data, monthKey]);

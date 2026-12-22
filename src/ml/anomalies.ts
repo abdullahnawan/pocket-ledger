@@ -1,8 +1,11 @@
 /** Unusual-spend flags: robust z-score + large first-time merchant. */
 
+import { isLikelyMonthlyExpense } from '@/ml/recurring';
+
 export type AnomalyTransaction = {
   id: string;
   categoryId: string | null;
+  categoryName?: string | null;
   merchantClean: string;
   amountCents: number;
 };
@@ -26,9 +29,10 @@ function mad(values: number[], med: number): number {
   return median(deviations);
 }
 
-/** Robust z = 0.6745 * (x - median) / MAD; flag when |z| >= threshold. */
+/** Robust z = 0.6745 * (x - median) / MAD; null when the sample is too thin. */
 export function robustZScore(value: number, peers: number[]): number | null {
-  if (peers.length < 4) return null;
+  // Need a real distribution — a handful of coffees + one lunch is not enough.
+  if (peers.length < 8) return null;
   const med = median(peers);
   const madVal = mad(peers, med);
   if (madVal === 0) return null;
@@ -37,46 +41,78 @@ export function robustZScore(value: number, peers: number[]): number | null {
 
 export function flagAnomalies(
   transactions: AnomalyTransaction[],
-  options?: { zThreshold?: number; largeCents?: number; dismissedIds?: Set<string> },
+  options?: {
+    zThreshold?: number;
+    largeCents?: number;
+    minAbsDeltaCents?: number;
+    minTransactions?: number;
+    dismissedIds?: Set<string>;
+  },
 ): AnomalyFlag[] {
-  const zThreshold = options?.zThreshold ?? 3.5;
-  const largeCents = options?.largeCents ?? 8000;
+  const zThreshold = options?.zThreshold ?? 5;
+  const largeCents = options?.largeCents ?? 15_000; // $150
+  const minAbsDeltaCents = options?.minAbsDeltaCents ?? 5_000; // $50 vs category median
+  const minTransactions = options?.minTransactions ?? 12;
   const dismissed = options?.dismissedIds ?? new Set<string>();
+
+  const spend = transactions.filter((tx) => tx.amountCents > 0);
+  // Quiet until there is enough history to know what "normal" looks like.
+  if (spend.length < minTransactions) return [];
+
   const flags: AnomalyFlag[] = [];
 
   const byCategory = new Map<string, number[]>();
-  for (const tx of transactions) {
-    if (!tx.categoryId || tx.amountCents <= 0) continue;
+  for (const tx of spend) {
+    if (!tx.categoryId) continue;
     const list = byCategory.get(tx.categoryId) ?? [];
     list.push(tx.amountCents);
     byCategory.set(tx.categoryId, list);
   }
 
   const merchantCounts = new Map<string, number>();
-  for (const tx of transactions) {
+  for (const tx of spend) {
     const key = tx.merchantClean.trim().toLowerCase();
     if (!key) continue;
     merchantCounts.set(key, (merchantCounts.get(key) ?? 0) + 1);
   }
 
-  for (const tx of transactions) {
-    if (dismissed.has(tx.id) || tx.amountCents <= 0) continue;
+  for (const tx of spend) {
+    if (dismissed.has(tx.id)) continue;
+
+    // Rent and other monthly bills are supposed to be large — not anomalies.
+    if (
+      isLikelyMonthlyExpense({
+        merchantClean: tx.merchantClean,
+        amountCents: tx.amountCents,
+        categoryName: tx.categoryName,
+      })
+    ) {
+      continue;
+    }
 
     if (tx.categoryId) {
-      const peers = (byCategory.get(tx.categoryId) ?? []).filter((v) => v !== tx.amountCents);
-      // Include the value itself in distribution for stability with small n
       const pool = byCategory.get(tx.categoryId) ?? [];
-      const z = robustZScore(tx.amountCents, pool);
-      if (z !== null && Math.abs(z) >= zThreshold) {
+      // Leave-one-out so the candidate does not inflate its own median/MAD.
+      const peers = pool.filter((_, i) => {
+        // Remove one occurrence of this amount (the transaction itself).
+        const idx = pool.indexOf(tx.amountCents);
+        return i !== idx;
+      });
+      const med = peers.length ? median(peers) : 0;
+      const z = robustZScore(tx.amountCents, peers);
+      if (
+        z !== null &&
+        Math.abs(z) >= zThreshold &&
+        Math.abs(tx.amountCents - med) >= minAbsDeltaCents
+      ) {
         flags.push({
           transactionId: tx.id,
           reason: 'robust_z',
           score: z,
-          explanation: `Amount is unusual for this category (robust z≈${z.toFixed(1)}).`,
+          explanation: `Much higher than usual for this category (about ${formatDollars(tx.amountCents - med)} above the typical amount).`,
         });
         continue;
       }
-      void peers;
     }
 
     const key = tx.merchantClean.trim().toLowerCase();
@@ -84,10 +120,15 @@ export function flagAnomalies(
       flags.push({
         transactionId: tx.id,
         reason: 'new_large_merchant',
-        explanation: `First time seeing “${key}” with a large amount.`,
+        explanation: `First time seeing “${key}” at ${formatDollars(tx.amountCents)}.`,
       });
     }
   }
 
   return flags;
+}
+
+function formatDollars(cents: number): string {
+  const dollars = Math.abs(cents) / 100;
+  return `$${dollars.toFixed(dollars >= 100 ? 0 : 2)}`;
 }

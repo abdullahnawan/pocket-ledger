@@ -1,7 +1,4 @@
-import {
-  insertManualPurchase,
-  updateTransaction,
-} from '@/features/transactions/transactionsApi';
+import { insertManualPurchase, updateTransaction } from '@/features/transactions/transactionsApi';
 import { supabase } from '@/lib/supabase';
 
 jest.mock('@/lib/supabase', () => ({
